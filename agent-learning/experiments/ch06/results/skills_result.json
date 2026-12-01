@@ -1,0 +1,185 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "skill": {
+    "name": "word-count-report",
+    "path": "/skills/word-count-report/SKILL.md"
+  },
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "ls",
+          "args": {
+            "path": "/docs"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "ls",
+          "content": "['/docs/sample.md']"
+        }
+      ],
+      "ai_texts": [
+        "我会先查看该目录。",
+        "/docs 目录下只有一个文件：\n\n- `/docs/sample.md`\n\n需要我读取它的内容看看，还是做字数统计、文本概览之类的简报？（如果是后者，我会先按 `word-count-report` 技能里的流程来做。）"
+      ],
+      "user": "先看看 /docs 目录下有哪些文件。"
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "/skills/word-count-report/SKILL.md",
+            "limit": 1000
+          }
+        },
+        {
+          "name": "text_stats",
+          "args": {
+            "path": "/docs/sample.md"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "/docs/sample.md",
+            "limit": 5
+          }
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "file_path": "/reports/word-count-report.md",
+            "content": "# 字数简报：sample.md\n\n- 行数：17\n- 非空行：9\n- 词数：44\n- 字符数：398\n\n## 开头摘录\n# 异步任务的生命周期管理\n\n异步子 Agent 把「派活」和「等结果」拆成了两件事。\n\n主 Agent 拿到 task_id 就可以继续和用户对话，不必站在旁边等。\n\n## 结论\n这份文本约 400 字符、44 词、17 行的短篇说明，适合作为概念速览或内部备忘使用。\n"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "read_file",
+          "content": " 1  ---\n 2  name: word-count-report\n 3  description: 当用户要求统计某个文本文件的字数、行数或词数，并生成一份结构化简报时使用此技能。触发场景：字数统计、文本统计、生成字数简报、文本概览。\n 4  ---\n 5  \n 6  # word-count-report\n 7  \n 8  把「统计文本」固定成三步，输出模板固定，避免每次自由发挥。\n 9  \n10  ## 执行步骤（严格按顺序）\n11  \n12  1. 调用 `text_stats` 工具统计目标文件，参数 `path` 用用户给的虚拟路径（例如 `/docs/sample.md`）。\n13     **不要自己数、不要估算**，所有数字必须来自工具返回。\n14  2. 用 `read_file` 读取目标文件，取前 5 行作为「开头摘录」。\n15  3. 用 `write_file` 把结果写到 `/reports/word-count-report.md`，模板如下（数字照抄第 1 步，不要改写）：\n16  \n17  ```\n18  # 字数简报：<文件名>\n19  \n20  - 行数：<lines>\n21  - 非空行：<non_empty_lines>\n22  - 词数：<words>\n23  - 字符数：<chars>\n24  \n25  ## 开头摘录\n26  <前 5 行原文>\n27  \n28  ## 结论\n29  <一句话：这份文本大致多长、适合什么用途>\n30  ```\n31  \n32  4. 最后用一句话告诉用户简报路径和三个核心数字。\n33  \n34  ## 边界\n35  \n36  - 文件不存在：直接报告 `text_stats` 的错误，不要新建文件。\n37  - 用户只要数字、不要简报：跳过第 3 步，只回数字。"
+        },
+        {
+          "name": "text_stats",
+          "content": "{\"path\": \"/docs/sample.md\", \"lines\": 17, \"non_empty_lines\": 9, \"words\": 44, \"chars\": 398}"
+        },
+        {
+          "name": "read_file",
+          "content": "1  # 异步任务的生命周期管理\n2  \n3  异步子 Agent 把「派活」和「等结果」拆成了两件事。\n4  \n5  主 Agent 拿到 task_id 就可以继续和用户对话，不必站在旁边等。\n\n[Read 5 lines (lines 1-5 of 17 total). 12 lines remaining from offset 5.]"
+        },
+        {
+          "name": "write_file",
+          "content": "Updated file /reports/word-count-report.md"
+        }
+      ],
+      "ai_texts": [
+        "这个任务匹配 `word-count-report` 技能，我先读取该技能的说明。",
+        "简报已生成，保存在 `/reports/word-count-report.md`。核心数字：17 行（其中非空行 9 行）、44 词、398 字符。"
+      ],
+      "user": "帮我统计 /docs/sample.md 的字数，并生成一份简报。"
+    }
+  ],
+  "prompt_spy": [
+    {
+      "call_index": 1,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": false,
+      "message_count": 2,
+      "tool_call_names": []
+    },
+    {
+      "call_index": 2,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": false,
+      "message_count": 4,
+      "tool_call_names": [
+        "ls"
+      ]
+    },
+    {
+      "call_index": 3,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": false,
+      "message_count": 6,
+      "tool_call_names": [
+        "ls"
+      ]
+    },
+    {
+      "call_index": 4,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": true,
+      "message_count": 8,
+      "tool_call_names": [
+        "ls",
+        "read_file"
+      ]
+    },
+    {
+      "call_index": 5,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": true,
+      "message_count": 11,
+      "tool_call_names": [
+        "ls",
+        "read_file",
+        "text_stats",
+        "read_file"
+      ]
+    },
+    {
+      "call_index": 6,
+      "system_chars": 2121,
+      "system_has_skill_metadata": true,
+      "system_has_skill_body": false,
+      "request_has_body_anywhere": true,
+      "message_count": 13,
+      "tool_call_names": [
+        "ls",
+        "read_file",
+        "text_stats",
+        "read_file",
+        "write_file"
+      ]
+    }
+  ],
+  "report": {
+    "path": "/reports/word-count-report.md",
+    "exists": true,
+    "content": "# 字数简报：sample.md\n\n- 行数：17\n- 非空行：9\n- 词数：44\n- 字符数：398\n\n## 开头摘录\n# 异步任务的生命周期管理\n\n异步子 Agent 把「派活」和「等结果」拆成了两件事。\n\n主 Agent 拿到 task_id 就可以继续和用户对话，不必站在旁边等。\n\n## 结论\n这份文本约 400 字符、44 词、17 行的短篇说明，适合作为概念速览或内部备忘使用。\n",
+    "ground_truth": {
+      "lines": 17,
+      "non_empty_lines": 9,
+      "words": 44,
+      "chars": 398
+    },
+    "numbers_in_report": {
+      "lines": true,
+      "non_empty_lines": true,
+      "words": true,
+      "chars": true
+    }
+  },
+  "assertions": {
+    "turn1_skill_metadata_in_system_prompt": true,
+    "turn1_did_not_read_skill_body": true,
+    "turn1_body_never_in_context": true,
+    "turn2_read_skill_body": true,
+    "turn2_used_text_stats": true,
+    "turn2_wrote_report": true,
+    "report_numbers_match_independent_count": true
+  },
+  "system_prompt_skills_section": "## Skills System\n\nYou have access to a skills library that provides specialized capabilities and domain knowledge.\n\n**Skills Skills**: `/skills/` (higher priority)\n\nSources labeled \"Deepagents\" are specific to this agent tool; sources labeled \"Agents\" are shared across all agent tools on this machine.\n\n**Available Skills:**\n\n- **word-count-report**: 当用户要求统计某个文本文件的字数、行数或词数，并生成一份结构化简报时使用此技能。触发场景：字数统计、文本统计、生成字数简报、文本概览。\n  -> Read `/skills/word-count-report/SKILL.md` for full instructions\n\n"
+}

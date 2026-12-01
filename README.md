@@ -1,10 +1,11 @@
 # DeepAgents in Action · 学习笔记
 
-跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch04** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转。
+跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch04 + ch06–ch07** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转、异步子 Agent 生命周期、Skills 渐进式披露。
 
 > English version: [README.en.md](README.en.md)
 > **想一次读完 ch01–ch02？看单篇合订版：[agent-learning/notes/ch01-ch02-notes.md](agent-learning/notes/ch01-ch02-notes.md)**
 > **ch03（虚拟文件系统 / 四种后端）单篇合订版：[agent-learning/notes/ch03-virtual-filesystem.md](agent-learning/notes/ch03-virtual-filesystem.md)**
+> **ch06–ch07（异步子 Agent + Skills）单篇合订版：[agent-learning/notes/ch06-ch07-async-subagents-skills.md](agent-learning/notes/ch06-ch07-async-subagents-skills.md)**
 
 ## 环境
 
@@ -29,12 +30,13 @@
 ├── README.md / README.en.md        中 / 英 说明
 ├── LICENSE
 └── agent-learning/                 ← 全部学习内容都在这一个文件夹里
-    ├── notes/                      中文笔记（pre01 → ch04）
+    ├── notes/                      中文笔记（pre01 → ch07）
     │   ├── pre01-agentseek-create.md    环境 → 建项目 → 装依赖 → 跑通
     │   ├── pre02-agentseek-skills.md    装编码助手技能 → Trace 实操
     │   ├── ch01-ch02-notes.md           ⭐ 单篇合订版（一次读完 ch01+ch02）
     │   ├── ch03-virtual-filesystem.md   ⭐ ch03 单篇合订版（文件系统 + 四种后端实测）
     │   ├── ch04-task-planning.md        ⭐ ch04 单篇合订版（write_todos + 清单流转 + 复盘）
+    │   ├── ch06-ch07-async-subagents-skills.md ⭐ ch06+ch07 单篇合订版（异步生命周期 + Skills）
     │   ├── ch01-agent-harness.md        三层架构 + 源码级核对（图节点/中间件顺序）
     │   ├── ch02-quickstart.md           第一个 Agent + 三要素→JSON Schema 实测
     │   └── troubleshooting.md           4 个真实故障与修法
@@ -47,13 +49,19 @@
     │   │   ├── exp2b_trace.py           带 LangSmith tracing 的卸载实验
     │   │   ├── exp3_backends.py         四种后端对比（8 个断言）
     │   │   └── results/                 每次运行的 JSON 原始结果
-    │   └── ch04/
-    │       ├── common.py                模型/搜索/清单流转记录器
-    │       ├── 01_probe_middleware.py   开关对比（Spy 模型，零成本）
-    │       ├── 02_run_planning.py       5 步任务 + 清单时间线
-    │       ├── 03_run_harness_report.py 官方示例 + Trace + 自动复盘
-    │       ├── 03b_fix_trace.py         补查 trace + 实体级覆盖检查
-    │       └── 0*.json                  每次运行的原始结果
+    │   ├── ch04/
+    │   │   ├── common.py                模型/搜索/清单流转记录器
+    │   │   ├── 01_probe_middleware.py   开关对比（Spy 模型，零成本）
+    │   │   ├── 02_run_planning.py       5 步任务 + 清单时间线
+    │   │   ├── 03_run_harness_report.py 官方示例 + Trace + 自动复盘
+    │   │   ├── 03b_fix_trace.py         补查 trace + 实体级覆盖检查
+    │   │   └── 0*.json                  每次运行的原始结果
+    │   └── ch06/
+    │       ├── langgraph.json           注册 supervisor / researcher / slow_analyst
+    │       ├── graphs/                  主 Agent + 25s 慢子 Agent + 120s 可取消子 Agent
+    │       ├── run_lifecycle_demo.py    9 轮对话 + 子线程 run 取证
+    │       ├── skills_demo/             SKILL.md + 两轮对话 + 6 次模型调用 spy
+    │       └── results/                 原始 JSON / 终端日志 / 技能产出简报
     ├── notes-en/                   对应英文版
     ├── trace/
     │   └── trace-analysis.md            313s trace 的瓶颈分析（含数据）
@@ -98,6 +106,18 @@
 | 清单闭合**不稳定**：任务① 末项停在 `in_progress`，任务② 5/5 全 `completed`（同模型同类任务） | 两次运行 `final_todos` |
 | **82% 时间在 LLM**：7 次调用 83.1 s / 总 101.1 s；搜索 12 次不是瓶颈 | LangSmith trace `01a21180-…` |
 
+## ch06–ch07 的 7 个硬结论（实测，非转述）
+
+| 结论 | 证据 |
+|---|---|
+| `start_async_task` **2.31 s** 返回 task_id，researcher 子任务实际跑了 **30.5 s** | `experiments/ch06/results/lifecycle_result.json` 时间线 |
+| `update` = **打断 + 同 thread 重跑**：旧 run `interrupted`（只跑 5.4 s）、新 run `success`（25.2 s），`task_id` 不变、`run_id` 变 | 子线程 `runs.list` 两条记录 |
+| 运行中的 `check` 只回 `{"status":"running","thread_id":...}`，没有步骤级进展也没有 ETA | 第 2 轮工具返回原文 |
+| `cancel` 后 `list` 显示 `cancelled`（本地缓存），`check` 显示 `interrupted`（服务端） | 第 6b / 6c 轮工具返回原文 |
+| Skills 启动只挂门牌：系统提示词技能区 **490 字符**，6 次模型调用里**前 3 次正文一个字都没出现** | `skills_result.json` 的 `prompt_spy` |
+| `SKILL.md` 正文变成 **4 个工具调用**（read_file → text_stats → read_file → write_file），产物 4 个数字独立复算一致 | `skills_result.json` + `skills_report.md` |
+| ASGI 传输的证据：子任务创建日志的 host 是 `api`，不是 `127.0.0.1:2024` | `langgraph dev` 启动日志 |
+
 ## 关键成果
 
 - 跑通 **3 次**完整深度研究，产出 3 份报告（1.1–1.3 万字，均带编号引用）
@@ -105,8 +125,9 @@
 - 定位并修复模板 **2 个真实缺陷**（state 膨胀、run 状态不回收）
 - 源码级核对 ch01–ch02 的 6 个可验证断言，**全部与本地 0.7.8 一致**（默认模型 / 默认提示词 / 默认工具数 / 中间件顺序 / 参数总数 / `execute` 为何缺席）
 - ch04 跑通 **2 次**多步研究（77.3s / 101.1s），逐步记录清单时间线；把 `write_todos` 的 5 条说明书指令与 4 种实际现象一一对上
+- ch06 跑通 **9 轮**异步生命周期：start 2.31s 返回 / update 打断续跑 / 并行 2 任务 / cancel 取证；ch07 的 Skills 演示 **7 条断言全 PASS**
 
-## 一句话速查：4 个坑
+## 一句话速查：5 个坑
 
 | 症状 | 根因 | 修法 |
 |---|---|---|
@@ -114,6 +135,7 @@
 | 一直转圈 "Research in progress" | SSE 断开后 run 卡 `running` | `POST /threads/<tid>/runs/<rid>/cancel` |
 | 又卡（这次放后台） | Chrome 冻结后台标签，SSE 被挂起 | 保持前台标签 |
 | `npm ERR! ... 'edgesOut'` | npm 9.2.0 解 peer 依赖 bug | 升 npm 11 |
+| `cancel` 后 list 说 cancelled、check 说 interrupted | list 对终态走本地缓存 | 以 check 的服务端状态为准 |
 
 详细排查过程见 [agent-learning/notes/troubleshooting.md](agent-learning/notes/troubleshooting.md)。
 
