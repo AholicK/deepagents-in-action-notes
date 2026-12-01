@@ -1,0 +1,290 @@
+{
+  "task": "调研 2026 年 Agent 框架在多 Agent 协作上的设计差异：对比 Deep Agents、LangGraph、CrewAI、OpenAI Agents SDK 四者在「子 Agent / 任务委派 / 上下文隔离」上的做法，产出一份 600-800 字对比简报。",
+  "elapsed_s": 231.8,
+  "llm_calls_total": 21,
+  "tree_tool_calls": 23,
+  "tree_tool_sequence": [
+    "write_todos",
+    "task",
+    "internet_search",
+    "internet_search",
+    "internet_search",
+    "ls",
+    "internet_search",
+    "internet_search",
+    "internet_search",
+    "internet_search",
+    "internet_search",
+    "internet_search",
+    "write_file",
+    "write_todos",
+    "task",
+    "read_file",
+    "read_file",
+    "write_file",
+    "write_todos",
+    "task",
+    "read_file",
+    "write_file",
+    "write_todos"
+  ],
+  "tree_tool_events": [
+    {
+      "t": 6.0,
+      "name": "write_todos",
+      "input": "{'todos': [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'in_progress'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analysis.md', '"
+    },
+    {
+      "t": 17.8,
+      "name": "task",
+      "input": "{'description': '调研任务：收集 2026 年四款 Agent 框架在「多 Agent 协作」上的设计资料，重点围绕三个维度：子 Agent（subagent）机制、任务委派（task delegation）、上下文隔离（context isolation）。\\n\\n四个框架：\\n1. Deep Agents（LangChain 的 deepagents 库，基于 LangGrap"
+    },
+    {
+      "t": 20.6,
+      "name": "internet_search",
+      "input": "{'query': 'deepagents LangChain subagent context isolation virtual filesystem planning todo', 'max_results_n': 6}"
+    },
+    {
+      "t": 20.6,
+      "name": "internet_search",
+      "input": "{'query': 'LangGraph subgraph state schema context isolation Send API Command supervisor swarm multi-agent', 'max_results_n': 6}"
+    },
+    {
+      "t": 20.6,
+      "name": "internet_search",
+      "input": "{'query': 'CrewAI hierarchical process allow_delegation manager agent vs OpenAI Agents SDK handoffs vs agents as tools', 'max_results_n': 6}"
+    },
+    {
+      "t": 30.1,
+      "name": "ls",
+      "input": "{'path': '/research'}"
+    },
+    {
+      "t": 32.0,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'CrewAI Flows memory configuration context window truncation 2026'}"
+    },
+    {
+      "t": 32.0,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'OpenAI Agents SDK handoffs context_variables RunContextWrapper agents as tools sessions tracing 2026'}"
+    },
+    {
+      "t": 32.0,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'deepagents 0.3 发布说明 write_todos filesystem middleware general-purpose subagent 2026'}"
+    },
+    {
+      "t": 38.5,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'OpenAI Agents SDK \"agents as tools\" docs manager pattern handoff input_filter nest_handoff_history'}"
+    },
+    {
+      "t": 38.5,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'LangGraph checkpointer thread_id store namespace Command handoff tool create_handoff_tool langgraph-supervisor'}"
+    },
+    {
+      "t": 38.5,
+      "name": "internet_search",
+      "input": "{'max_results_n': 6, 'query': 'CrewAI docs delegation tool \"Delegate work to coworker\" hierarchical manager_llm manager_agent'}"
+    },
+    {
+      "t": 72.2,
+      "name": "write_file",
+      "input": "{'file_path': '/research/raw.md', 'content': '# 多 Agent 协作：四款框架设计资料汇编（原始材料，2026）\\n\\n> 说明：本文件只做资料收集与整理，不做结论。每条事实后附来源编号（见文末参考链接）。\\n> 标注约定：**[二手]** = 来自第三方博客/对比站/培训站，非官方文档；**[待核实]** = 单一来源或表述模糊。\\n\\n---\\n"
+    },
+    {
+      "t": 78.4,
+      "name": "write_todos",
+      "input": "{'todos': [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analysis.md', 'st"
+    },
+    {
+      "t": 86.5,
+      "name": "task",
+      "input": "{'description': '分析任务：请先读取 /research/raw.md（这是 collector 收集的原始资料，覆盖 Deep Agents、LangGraph、CrewAI、OpenAI Agents SDK 四个框架在「子 Agent / 任务委派 / 上下文隔离」上的做法），然后做结构化对比分析。\\n\\n要求：\\n1. 提炼 3-5 个关键差异（不要超过 5 个），每个差异"
+    },
+    {
+      "t": 90.4,
+      "name": "read_file",
+      "input": "{'file_path': '/research/raw.md'}"
+    },
+    {
+      "t": 92.9,
+      "name": "read_file",
+      "input": "{'file_path': '/research/raw.md', 'offset': 100, 'limit': 80}"
+    },
+    {
+      "t": 155.0,
+      "name": "write_file",
+      "input": "{'file_path': '/research/analysis.md', 'content': '# 四框架「子 Agent / 委派 / 上下文隔离」对比分析\\n\\n> 依据：`/research/raw.md`（标注沿用其 [二手]/[待核实] 约定）。本文件只做对比，不引入资料外 API。缺失格写「资料未覆盖」。\\n\\n## 1. 对比矩阵\\n\\n| 框架 | 子 Agent 抽象 | "
+    },
+    {
+      "t": 166.7,
+      "name": "write_todos",
+      "input": "{'todos': [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analysis.md', 'st"
+    },
+    {
+      "t": 184.6,
+      "name": "task",
+      "input": "{'description': '写作任务：请先读取 /research/analysis.md（这是 analyst 产出的结构化对比分析，含 3-5 个关键差异、对比矩阵、资料缺口与选型建议），据此撰写一份中文对比简报。\\n\\n简报要求：\\n- 标题：2026 年四大 Agent 框架多 Agent 协作设计对比\\n- 篇幅严格 600-800 字（正文中文字符计），不要超出。\\n- 结构：一"
+    },
+    {
+      "t": 185.3,
+      "name": "read_file",
+      "input": "{'file_path': '/research/analysis.md'}"
+    },
+    {
+      "t": 215.6,
+      "name": "write_file",
+      "input": "{'file_path': '/research/report.md', 'content': '# 2026 年四大 Agent 框架多 Agent 协作设计对比\\n\\n**一句话结论**：四者的委派都由 LLM 调工具触发，真正的分野在上下文默认行为——Deep Agents 以隔离为前提，LangGraph 与 OpenAI Agents SDK 默认传全量历史，CrewAI 走任务级 gr"
+    },
+    {
+      "t": 226.8,
+      "name": "write_todos",
+      "input": "{'todos': [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analysis.md', 'st"
+    }
+  ],
+  "context_tool_messages": [
+    "write_todos",
+    "task",
+    "write_todos",
+    "task",
+    "write_todos",
+    "task",
+    "write_todos"
+  ],
+  "context_tool_calls": [
+    "write_todos",
+    "task",
+    "write_todos",
+    "task",
+    "write_todos",
+    "task",
+    "write_todos"
+  ],
+  "context_message_count": 16,
+  "messages": [
+    {
+      "type": "human",
+      "chars": 137,
+      "tool_calls": []
+    },
+    {
+      "type": "ai",
+      "chars": 11,
+      "tool_calls": [
+        "write_todos"
+      ],
+      "head": "我先规划三个委派步骤。"
+    },
+    {
+      "type": "tool",
+      "chars": 343,
+      "tool_calls": [],
+      "name": "write_todos",
+      "head": "Updated todo list to [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'in_progress'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/anal"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "task"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 628,
+      "tool_calls": [],
+      "name": "task",
+      "head": "已将资料写入 `/research/raw.md`。文件按四个框架分成四节，每节下设「子 Agent / 任务委派 / 上下文隔离」三个子标题；共 42 条来源，并逐条标注该来源属于官方、二手或社区。\n\n要点如下：\n1. Deep Agents：`SubAgentMiddleware` 把子 Agent 注册为工具，子 Agent 有独立上下文，只向父 Agent 回传结果；`write_todo"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "write_todos"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 345,
+      "tool_calls": [],
+      "name": "write_todos",
+      "head": "Updated todo list to [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analys"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "task"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 472,
+      "tool_calls": [],
+      "name": "task",
+      "head": "已写入 `/research/analysis.md`。\n\n关键差异：\n1. **默认行为不同**：Deep Agents 默认隔离，只回传结果；LangGraph 和 OpenAI 默认传完整历史；CrewAI 用任务级 grounding。\n2. **裁剪能力不同**：OpenAI 在 handoff 级和 run 级有两层 filter，是一等 API；LangGraph 需自写 trans"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "write_todos"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 347,
+      "tool_calls": [],
+      "name": "write_todos",
+      "head": "Updated todo list to [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analys"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "task"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 194,
+      "tool_calls": [],
+      "name": "task",
+      "head": "报告已写入。\n\n- **路径**：`/research/report.md`\n- **字数**：约 775 个中文字符（含表格，不含 Markdown 符号）\n\n**核心结论**：四框架的委派都由 LLM 调工具触发，真正的分野在上下文默认行为：Deep Agents 以隔离为前提，LangGraph 与 OpenAI Agents SDK 默认传全量历史，CrewAI 走任务级传递。"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "write_todos"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 345,
+      "tool_calls": [],
+      "name": "write_todos",
+      "head": "Updated todo list to [{'content': '委派 collector 收集四个框架在子 Agent / 任务委派 / 上下文隔离上的资料，产出 /research/raw.md', 'status': 'completed'}, {'content': '委派 analyst 读取 /research/raw.md 做结构化对比分析，产出 /research/analys"
+    },
+    {
+      "type": "ai",
+      "chars": 445,
+      "tool_calls": [],
+      "head": "简报已完成，路径：`/research/report.md`（约 775 字）。\n\n**一句话结论**：四个框架的委派机制都是由 LLM 调用工具来触发的；它们真正的区别在于，上下文默认行为不同——Deep Agents 默认以隔离为前提，LangGraph 与 OpenAI Agents SDK 默认传递完整历史，CrewAI 则按任务传递。\n\n三个环节的产物均已写入文件：\n- `/resear"
+    }
+  ],
+  "files": {
+    "/research/raw.md": 15776,
+    "/research/analysis.md": 5557,
+    "/research/report.md": 2027
+  },
+  "file_contents": {
+    "/research/raw.md": "# 多 Agent 协作：四款框架设计资料汇编（原始材料，2026）\n\n> 说明：本文件只做资料收集与整理，不做结论。每条事实后附来源编号（见文末参考链接）。\n> 标注约定：**[二手]** = 来自第三方博客/对比站/培训站，非官方文档；**[待核实]** = 单一来源或表述模糊。\n\n---\n\n## 1. Deep Agents（LangChain，基于 LangGraph）\n\n### 1.1 子 Agent（subagent）机制\n- 通过 `SubAgentMiddleware` 把子 Agent 注册为主 Agent 可调用的工具；主 Agent 调用后，子 Agent 以独立 Agent 形式执行，形成多级 Agent 协作结构。[6]\n- 默认自动附带一个 `general-purpose` 子 Agent（自动生成）；`create_deep_agent(..., subagents=[...])` 可声明式注册自定义子 Agent。[7][3]\n- 声明式（declarative）子 Agent **默认不继承文件系统访问权**，若需读写文件要在其自身的 `middleware` 字段里加 `FilesystemMiddleware`。[1]\n- `create_deep_agent` 返回标准 `CompiledStateGraph`，可直接用现有 LangGraph 工具链。[3]\n- 2026-07-22 PR #4929：`ToDoListMiddleware` 改为 opt-in（breaking change）。其中说明 \"mirror only shares the `write_todos` tool with the general-purpose subagent；`todos` state 在每个 subagent 内是隔离的，各自维护自己的列表\"。[7]\n\n### 1.2 任务委派（task delegation）\n- 官方定位：\"Delegate work in parallel: Spawn subagents for independent subtasks, each with isolated context\" —— 子 Agent 用于并行处理独立子任务。[4]\n- 规划层：`TodoListMiddleware` 注册 `write_todos` 工具，并向 system prompt 注入规划指令，使模型能生成/更新/追踪 todo 列表；todo 存于 `todos` 状态键。[6][8]\n- 文档把 \"Delegation\" 作为上下文流的四要素之一（Input context / Compression / Isolation / Long-term memory）。[5]\n\n### 1.3 上下文隔离（context isolation）\n- 每个子 Agent \"runs with its own isolated context and returns only its result to the parent\"；中间过程（如读 5 个来源的杂乱内容）不污染主 Agent 的上下文窗口，只回传汇总结果。[1][2]\n- 官方 overview 的四段式上下文流：Input context（system prompt、memory、skills、tool prompts）、Compression（内建 offloading 与摘要，压缩对话历史与大型中间结果）、Isolation（子 Agent 隔离重型子任务，只回传最终结果）、Long-term memory（虚拟文件系统中的持久化存储跨 thread 传递）。[5]\n- FilesystemMiddleware 提供 6 个文件系统工具，用于 short-term/long-term memory，核心用途是把大型工具结果 offload 到文件，避免上下文窗口溢出。[8]\n- 默认 backend 为 `StateBackend`（thread-scoped，写入 checkpoint）。[10]\n- 一个来源称存在\"autonomous context compression\"（Agent 自行决定何时压缩上下文窗口）、持久化记忆通过 LangGraph Memory Store，并称发布日为 2026-03-15。[3]\n- 第三方资料提到\"progressive skill loading from SKILL.md 文件\"作为四支柱之一。[2] **[二手]**\n\n---\n\n## 2. LangGraph（StateGraph / subgraph / Send / checkpointer / Command / supervisor & swarm）\n\n### 2.1 子 Agent 机制\n- 官方 multi-agent 文档（0.6.0）：把 agent 定义为**独立 state schema 的 subgraph**；若 subgraph 与父图没有共享的 state key（channel），必须加 input/output transformation 让父图与 subgraph 通信。[11]\n- 另一种做法：agent 节点函数使用**私有 input state schema**（区别于整体 graph state schema），只传该 agent 执行所需的信息。[11]\n- 两种 subgraph 组合方式（[12]，**[二手/课程]**）：\n  - **shared-key subgraph**：state schema 兼容时把编译好的 subgraph 直接作为节点加入，\"零映射代码、零开销\"；\n  - **transform-wrapper**：写节点函数把父 state 映射为 sub state → `subgraph.invoke()` → 映射回来，实现\"完全 schema 隔离\"，适合需要更窄上下文时。\n- `Send` API 适合并行运行多个 agent 或 map-reduce 模式。[11]\n\n### 2.2 任务委派\n- **supervisor 模式**：supervisor 节点 + `Command` 路由；`langgraph-supervisor` 提供 `create_supervisor`、`create_handoff_tool`、`create_forward_message_tool`、`create_handoff_back_messages`、`create_agent_name_mapper`（把 agent 名附加到 message 上，使多 agent 历史更连贯）。[13][14]\n- `create_handoff_tool(agent_name, name=None, description=None, add_handoff_messages=True)`：默认工具名为 `transfer_to_<agent_name>`，默认描述为 `Ask agent <name> ...`；`add_handoff_messages=True` 决定是否写入 handoff 消息对。[14]\n- **默认上下文传递行为（重要）**：`create_handoff_tool` 默认把**完整消息历史**（supervisor 到目前为止产生的所有 message）连同一条表示 handoff 成功的 tool message 一起传给子 agent。[16]\n- **swarm 模式**：`create_handoff_tool` 生成 agent 可调用的转移控制工具；swarm 跟踪 \"active agent\"（当前轮次归属），后续消息路由到该 agent 直到下一次 handoff。[15] **[二手]**\n- **维护状态提示**：`langgraph-supervisor` 包（`create_supervisor` / `create_handoff_tool`）已不再积极维护，文档转向 subagents 模式（`create_agent` 作为 supervisor，把 worker 包装成 tool 调用）；handoffs 成为一等模式，两种实现：单个 agent 通过 middleware 随 state 改变 prompt 与 tools，或独立 agent subgraph 用 `Command(goto=..., graph=Command.PARENT)` 跳转。[17] **[二手，需核实]**\n\n### 2.3 上下文隔离\n- 关键设计选择：\"specialsits 共享对话，还是只看其中一部分\"。实践中多数系统是混合式：顶层共享 `messages`，每个团队内部的 subgraph state 隔离；supervisor 读全部，而专家各自的内部 scratch（规划笔记、工具调用）留在自己的 subgraph 里。[18] **[二手]**\n- `langgraph-supervisor` 与 `langgraph-swarm` 中**共享 state 是默认**：每个子 agent 默认能看到完整对话与共享上下文；好处是连贯性，风险是子 agent 的内部推理/scratch 会泄漏给其他 agent，除非显式划分 shared vs private。[19] **[二手]**\n- 已知问题：**上下文窗口饱和** —— supervisor 累积所有子 agent 交互的完整消息历史，需要额外路由/摘要来控制。[20] **[二手]**\n- 对比表（[20]）称 LangGraph nested 的执行隔离 = \"subgraph state isolation via independent state schemas\"。\n- checkpointer / `thread_id`：资料中未取得具体 API 行为细节（**缺口**）。[待核实]\n\n---\n\n## 3. CrewAI（Crew / Agent / Task / Process / manager / Flows / memory / allow_delegation）\n\n### 3.1 子 Agent 机制\n- CrewAI 没有独立的 \"subagent\" 类型；协作单元是 crew 内的 `Agent`（role / goal / backstory + tools + llm）。[22]\n- 层级模式下的 \"manager agent\"：`process=Process.hierarchical` 时由 CrewAI 自动创建 manager（默认用 crew 的 LLM），也可用 `manager_agent=` 自定义（自己写 role/backstory），或用 `manager_llm=` 指定模型；二者至少要给一个，否则 `ValueError: manager_llm is required`。[21][24]\n- 社区反馈中以 `Crew(process=Process.hierarchical)` + `manager_llm=` 为最小配置；代码路径涉及 `_create_manager_agent`、`_prepare_tools`、`_update_manager_tools`。[23]\n\n### 3.2 任务委派\n- 委派通过工具实现：`DelegateWorkTool`（描述为 \"Delegate work to coworker\"，参数含 `task`、`context`、`coworker`）与 `AskQuestionTool`；层级 crew 组装时框架自动创建并注入 manager 的 tool 集合。[23][25]\n- `allow_delegation` 不是层级模式专属：设置后 `Crew._prepare_tools` 经由 `_add_delegation_tools` / `_update_manager_tools` 调用 `Agent.get_delegation_tools`，同一套机制服务 manager 与普通 agent。[9]\n- 工具描述中会动态包含可用 coworker 列表（按 role 名），帮助 manager 的 LLM 判断可委派对象。[25] **[二手]**\n- 实践建议：worker agent 设 `allow_delegation=False`，防止无谓的二次委派和无限循环；只有 manager 需要 delegation。[26] **[二手]**\n- 成本：层级模式 manager 会为每个任务的委派规划做额外 LLM 调用。[26] **[二手]**\n- `Process.sequential` vs `Process.hierarchical`：前者执行顺序固定（task1→task2→task3），后者动态（manager 决定）；层级下 Task 通常不指定 agent。[21][26]\n- 也称支持 \"consensual\" 模式（agent 对任务结果投票）。[27] **[二手，待核实]**\n\n### 3.3 上下文隔离\n- 上下文来源分层（[28]，**[二手]**）：Task context（前一 task 的输出作为后续 grounding）、Knowledge sources（预加载文档）、Memory（跨 task/run 存取的事实）、Tools & MCP。\n- CrewAI 会跟踪发送给模型的上下文量，框架处理 token 计数、内容摘要，并可对超大上下文拆分工作；response limit 与模型窗口由使用者设置。[28] **[二手]**\n- 已知问题：context 超过窗口时发生截断 → 信息丢失，agent 遗忘先前决策/细节，出现重复工作或矛盾选择。[29] **[二手，营销站]**\n- 有对比站称 \"CrewAI 的 process 处理上下文窗口管理，但超过 30–50 轮后上下文退化，需要手动截断，且没有强制终止机制\"；token limit 可按 agent 或 crew 级别设置。[30] **[二手，竞品文案，可信度低]**\n- memory 相关：`memory=True` 为布尔式内置记忆，custom memory 需自行注入；社区讨论提到可对 `conversation_history` 做 `[-max_window:]` 滑动窗口截断。[31] **[二手/社区]**\n- 记忆检索的 token 预算（如 `token_budget_per_retrieval`）被描述为最关键的运维配置，否则高相关记忆会向每个任务的上下文窗口注入大量 token。[32] **[二手，且该字段是否为官方 API 待核实]**\n- **缺口**：CrewAI 官方文档原文（docs.crewai.com 的 Processes / Memory / Flows 页面）未取得；Flows 与 Crew 的关系、`@start`/`@listen`/`@router` 装饰器等细节**未收集到**。[待核实]\n\n---\n\n## 4. OpenAI Agents SDK（Agent / handoffs / agents as tools / RunContextWrapper / guardrails / sessions / tracing）\n\n### 4.1 子 Agent 机制\n- 没有独立 \"subagent\" 抽象，两种多 Agent 协作原语：**handoffs** 与 **agent as tool**。[33]\n- Handoff 实现为**特殊的 tool**，由 LLM 调用；命中后目标 agent 接手，并带上对话历史。[34]\n- `Handoff` 结构含 `tool_name`、`on_invoke_handoff()`、`input_filter`、`is_enabled`（bool 或返回 bool 的函数，可运行时动态启停）、`nest_handoff_history`（对 `RunConfig` 级别的每-handoff 覆盖，`None` 则用运行配置）。[35][36]\n- 多个可能目标时需**每个目的地各注册一个 handoff**；`input_type` 只能给选中的 handoff 附加 metadata，**不负责在目的地之间分发**。[37]\n- `Handoff.is_enabled` 接收 `RunContextWrapper`。[38]\n\n### 4.2 任务委派\n- 官方立场（对比站总结）：不用 manager agent 模式，而用**显式 handoff** —— agent 在满足条件时把执行控制直接交给另一个 agent，并传递对话历史；避免合成 manager prompt。[33] **[二手]**\n- 委派深度：对比表称 SDK 为 \"graph-based (any depth)\"，编排为命令式（Runner、Handoffs）。[22] **[二手]**\n- `Runner.run()` 内部处理 agent loop。[39] **[二手]**\n- 工具调用在可能时并行执行。[34] **[二手，官方文档未直接确认]**\n\n### 4.3 上下文隔离\n- **Handoff 默认传全部历史**，但可裁剪：\n  - `input_filter`（单 handoff 级）或 `RunConfig.handoff_input_filter`（run 级）用来选择/脱敏接收 agent 能看到的内容；`agents.extensions.handoff_filters` 提供现成过滤器（如丢弃某些 items）。[37][40]\n  - `RunConfig.nest_handoff_history`：**opt-in beta，默认关闭**，把先前历史压缩成标记为 \"CONVERSATION HISTORY\" 的 assistant 摘要段；仅在未设置 handoff 的 `input_filter` 且未设置 `RunConfig.handoff_input_filter` 时生效。`handoff_history_mapper` 可直接给出精确的 item 列表。[40][41]\n  - 自定义 filter 若也调用 `nest_handoff_history`，需先清洗 `input_history`、`pre_handoff_items`、`new_items`；该 helper 由这三个字段构建嵌套历史，并忽略已有 `input_items` 覆盖。[37]\n  - `set_conversation_history_wrappers` 可只改摘要段的包装文本。[41]\n  - **限制**：服务端托管历史（`conversation_id` / `previous_response_id`）**完全不支持 handoff input filter**；必须隔离的专家 agent 得单独起一次 run 并显式选择 input。[40]\n- **两条独立的状态通道**（[42]，**[二手]**）：\n  - **Session**：代表某一 session 身份的已记忆对话轮次，`get_items(limit)` / `add_items()`，避免每轮重建此前模型输入；\n  - **`RunContextWrapper`**：携带应用自己的 `context` 对象（**永不发送给模型**）、run 级 `Usage`、`turn_input`、审批记录（`run_context.py:176-200`），是给 tool / hooks / guardrails 的依赖注入。`ToolContext` 继承它并增加 call id、tool name、arguments 与 `.tool_input`。\n  - 设计建议：把会话连续性与 per-run 应用数据当作**两个独立状态通道**设计。\n- 守卫/追踪：guardrails、tracing、sessions 的具体 API 行为本次未取得细节（**缺口**）。[待核实]\n\n---\n\n## 5. 跨框架对比类资料中的表述（仅供参考，多为二手）\n\n- 对比表（[20]）：LangGraph Nested 规划机制 = \"Supervisor node + Command routing\"，执行隔离 = \"subgraph state isolation via independent state schemas\"；CrewAI Hierarchical 规划 = \"Manager LLM with capability matching\"。\n- 对比表（[22]）：CrewAI 协作模型 role-based / 声明式编排 / 任务级上下文 / 通过 Flows 支持并行；OpenAI SDK handoff-based / 命令式编排 / 会话级上下文 / 并行\"有限（concurrent calls）\"。\n- 概念映射表（[39]）：CrewAI `Agent(role, goal, backstory, tools, llm)` ↔ OpenAI `Agent(name, instructions, model, tools)`；CrewAI `Crew(agents, tasks, process=sequential/hierarchical)` ↔ OpenAI SDK 无对应（—）。\n- 角色定位（[27]）：CrewAI 把 agent 当作 role-playing 团队成员；OpenAI SDK 为 minimalist，`handoff` 替代 manager 模式。\n\n---\n\n## 6. 参考链接清单\n\n1. How to Build a Deep Agent with LangChain's deepagents: Planning, Subagents, and a Virtual Filesystem — https://www.dreaming.press/posts/how-to-build-a-deep-agent-with-deepagents-subagents-planning.html **[二手]**\n2. LangChain Deep Agents: The Definitive Guide… (daily.dev) — https://daily.dev/posts/langchain-deep-agents-the-definitive-guide-to-building-long-horizon-ai-orchestrators-in-python-h5hgjvein **[二手]**\n3. LangChain Deep Agents: a structured runtime for planning, memory, and context isolation (Optijara) — https://www.optijara.ai/en/blog/langchain-deep-agents-structured-runtime-planning-memory **[二手]**\n4. Deep Agents: Open Source Agent Harness | LangChain（官方产品页）— https://www.langchain.com/deep-agents\n5. Deep Agents overview（官方文档）— https://docs.langchain.com/oss/javascript/deepagents/overview.md\n6. LangChain DeepAgents Explained (Substack) — https://kmeanskaran.substack.com/p/how-agent-harnesses-beat-classic **[二手]**\n7. PR #4929 \"make the ToDoListMiddleware list opt-in\"（2026-07-22）— https://github.com/langchain-ai/deepagents/pull/4929\n8. Deep Agent Architecture | DeepWiki — https://deepwiki.com/hwchase17/deepagents/3.1-deep-agent-architecture **[二手/代码摘要]**\n9. The Hierarchical Process · CrewAI Field Guide（含 `_prepare_tools` / `_add_delegation_tools` 代码路径）— https://doc.holiday/library/crewai/the-hierarchical-process **[二手/代码摘要]**\n10. 【DeepAgents】官方 Harness 深挖 — https://xuqi2024.github.io/2026/07/21/2026-07-21-deepagents-harness-deep-dive **[二手]**\n11. LangGraph 0.6.0 docs: concepts/multi_agent.md（官方）— https://raw.githubusercontent.com/langchain-ai/langgraph/0.6.0/docs/docs/concepts/multi_agent.md\n12. Subgraphs and Multi-Agent Systems: Supervisor, Swarm, and Handoffs（课程 Module 12）— https://d2apczqz24upf4.cloudfront.net/courses/langgraph-prod/module-12 **[二手]**\n13. langgraph_supervisor | LangChain Reference（官方 API 参考）— https://reference.langchain.com/python/langgraph-supervisor\n14. create_handoff_tool | LangChain Reference（官方 API 参考）— https://reference.langchain.com/python/langgraph-supervisor/handoff/create_handoff_tool\n15. Chapter 11 — Multi-Agent Patterns in LangGraph — https://2nnyj0ho7ipm.space.minimaxi.com/chapters/chapter_11.html **[二手]**\n16. langgraph-supervisor-py README（v0.0.31）— https://github.com/langchain-ai/langgraph-supervisor-py/tree/langgraph-supervisor%3D%3D0.0.31\n17. Medium: Supervisor vs Hierarchical Handoff Models in LangGraph — https://medium.com/@ahsanfarooq210/multi-agent-architectures-supervisor-vs-hierarchical-handoff-models-in-langgraph-b20f27965ff6 **[二手，维护状态说法待核实]**\n18. Multi-agent systems, LangGraph · neurals — https://neurals.ca/tech/langchain/langgraph/multi-agent **[二手]**\n19. 250 LangGraph Interview Questions（Q181/Q183）— https://rpabotsworld.com/langgraph-interview-questions **[二手]**\n20. Swarm vs. Supervisor: Multi-Agent Architecture Guide | Augment Code — https://www.augmentcode.com/guides/swarm-vs-supervisor **[二手]**\n21. CrewAI hierarchical process with a manager — https://www.krishnaik.in/ai-tutorials/crewai/hierarchical **[二手]**\n22. CrewAI vs OpenAI Agents SDK | Agent DevPro — https://agentdevpro.com/frameworks/comparison/crewai-vs-openai-agents-sdk **[二手]**\n23. CrewAI community: \"Does hierarchical process even work?\" — https://community.crewai.com/t/does-hierarchical-process-even-work-your-experience-is-highly-appreciated/2690 **[社区]**\n24. CrewAI Hierarchical Process: Manager and Worker Agents | Markaicode — https://markaicode.com/crewai-hierarchical-process-manager-worker-agents **[二手]**\n25. Implementation: CrewAIInc CrewAI Delegation Tools — https://leeroopedia.com/index.php/Implementation:CrewAIInc_CrewAI_Delegation_Tools **[二手/代码摘要]**\n26. CrewAI Delegation: How Agent Task Handoff Works — https://dominetec.com.br/en/how-agent-delegation-works-in-crewai **[二手]**\n27. OpenAI Agents SDK vs CrewAI Compared for 2026 | Fastio — https://fast.io/resources/openai-agents-sdk-vs-crewai **[二手]**\n28. Context Layer Implementation in CrewAI: A Complete 2026 Guide — https://atlan.com/know/ai-agent/context-layer-in-crewai-implementation **[二手]**\n29. Fix CrewAI Context Window Limits | ThreadMemory.ai — https://threadmemory.ai/fix/crewai-context-window **[二手/营销]**\n30. TPipe vs CrewAI — https://www.tentrilliontriangles.com/comparison/tpipe-vs-crewai **[二手/竞品]**\n31. memory parameter uses in the Agent · crewAI Discussion #2781 — https://github.com/crewAIInc/crewAI/discussions/2781 **[社区]**\n32. CrewAI Memory in Production: Persistence and Recovery | ActiveWizards — https://activewizards.com/blog/crewai-memory-systems-in-production-persistence-retrieval-and-state-recovery **[二手]**\n33. CrewAI vs OpenAI Agents SDK: Agent Framework Comparison — https://www.madebyagents.com/frameworks/compare/crewai-vs-openai-agents-sdk **[二手]**\n34. OpenAI Agents SDK: Lightweight Production-Ready Agent Framework | Agent DevPro — https://agentdevpro.com/frameworks/openai **[二手]**\n35. Handoffs - OpenAI Agents SDK（官方，日文版）— https://openai.github.io/openai-agents-python/ja/handoffs\n36. Handoff System | openai-agents-python | DeepWiki — https://deepwiki.com/openai/openai-agents-python/5.1-session-protocol-and-implementations **[二手/代码摘要]**\n37. Handoffs - OpenAI Agents SDK（官方英文）— https://openai.github.io/openai-agents-python/handoffs\n38. openai-agents-python docs/context.md @ v0.26.0（官方）— https://github.com/openai/openai-agents-python/blob/v0.26.0/docs/context.md\n39. CrewAI vs OpenAI Agents SDK — A Tour of Agents — https://tinyagents.dev/vs/crewai-vs-openai-agents-sdk **[二手]**\n40. OpenAI Agents SDK Handoffs vs Agents as Tools Explained — https://www.matthewswong.com/en/blog/openai-agents-sdk-handoffs-vs-agents-as-tools **[二手]**\n41. openai-agents-python docs/handoffs.md @ main（官方）— https://github.com/openai/openai-agents-python/blob/main/docs/handoffs.md\n42. OpenAI Agents SDK: State and Runtime Context Guide — https://pipecraft.dev/articles/choosing-conversation-state-runtime-context-openai-agents-sdk **[二手/代码摘要]**\n\n---\n\n## 7. 已识别的信息缺口\n\n- **LangGraph**：checkpointer / `thread_id` / `Store` namespace 在多 agent 下的具体隔离语义未取得一手文档；`Send` API 的并行 fan-out 细节缺失。\n- **CrewAI**：官方 docs.crewai.com 原文（Processes、Memory、Flows）未取得；Flows 的 `@start`/`@listen`/`@router`、以及 Crew 与 Flow 混用方式缺失；`token_budget_per_retrieval` 等字段是否为官方参数待核实。\n- **OpenAI Agents SDK**：guardrails、sessions（`SQLiteSession` 等）、tracing 的具体 API 与默认行为缺失；\"agents as tools\" 的官方页面原文未直接取得（仅二手总结）。\n- **Deep Agents**：`SubAgentMiddleware` 的 exact 参数签名（如 `name` / `description` / `prompt` / `tools` / `middleware`）未从一手文档确认；\"autonomous context compression\" 与 \"SKILL.md 渐进式加载\" 主要来自二手资料。\n",
+    "/research/analysis.md": "# 四框架「子 Agent / 委派 / 上下文隔离」对比分析\n\n> 依据：`/research/raw.md`（标注沿用其 [二手]/[待核实] 约定）。本文件只做对比，不引入资料外 API。缺失格写「资料未覆盖」。\n\n## 1. 对比矩阵\n\n| 框架 | 子 Agent 抽象 | 委派触发方式 | 上下文传递默认行为 | 上下文可否裁剪/隔离 | 状态与持久化 |\n|---|---|---|---|---|---|\n| **Deep Agents** | `SubAgentMiddleware` 把子 Agent 注册为**主 Agent 可调用的工具**；默认自带 `general-purpose`，可 `subagents=[...]` 声明式注册 | LLM 在主 Agent 循环内自行调用子 Agent 工具，用于并行处理独立子任务（官方定位 \"delegate work in parallel\"） | **架构性隔离**：子 Agent 以独立 context 运行，只把结果回传父 Agent，中间过程不进入主窗口 | 默认即隔离（隔离是设计前提，非开关）；另有 Compression（offloading/摘要）与 FilesystemMiddleware 大结果落盘 | 返回标准 `CompiledStateGraph`，复用 LangGraph 工具链；`StateBackend` 为 thread-scoped 并写入 checkpoint；长期记忆走虚拟文件系统；`todos` 在每个 subagent 内隔离 |\n| **LangGraph** | agent = **独立 state schema 的 subgraph**（或私有 input state schema 的节点函数）；shared-key subgraph 与 transform-wrapper 两种组合 | supervisor 节点 + `Command` 路由 + `create_handoff_tool`（默认工具名 `transfer_to_<agent>`）；swarm 跟踪 active agent；`Send` 用于并行/map-reduce | **共享是默认**：`create_handoff_tool` 默认把**完整消息历史** + handoff tool message 一并传给子 agent；子 agent 默认看到完整对话 | 需显式实现：transform-wrapper「完全 schema 隔离」、私有 input schema、显式划分 shared vs private；无默认裁剪开关 | 原生 state/channel + checkpointer（`thread_id` 具体隔离语义为**资料未覆盖**）；supervisor 累积全量历史 → 已知上下文饱和问题 |\n| **CrewAI** | 无 subagent 类型；协作单元是 crew 内的 `Agent`(role/goal/backstory)；层级模式下框架**自动创建 manager**（或 `manager_agent=`/`manager_llm=`） | manager LLM 通过 `DelegateWorkTool`（参数含 task/context/coworker）与 `AskQuestionTool` 委派；`allow_delegation` 对 manager 与普通 agent 用同一套机制；`Process.sequential`/`hierarchical` 决定静态或动态顺序 | **任务级/流水线式**：前一 Task 输出作为后续 Task 的 grounding，加 Knowledge、Memory、Tools 四层来源 | 有 token 计数/摘要/拆分说法，但**无显式 handoff 级 filter**；实践靠滑动窗口截断、`token_budget_per_retrieval`（[二手，字段待核实]） | `memory=True` 布尔式内置记忆；custom memory 需自行注入；Flows 与 Crew 关系、`@start/@listen/@router` **资料未覆盖** |\n| **OpenAI Agents SDK** | 无 subagent 抽象；两种原语：**handoffs**（特殊 tool）与 **agent as tool** | LLM 调用 handoff tool，命中后目标 agent 接手；多个目的地需各注册一个 handoff；`is_enabled` 可运行时动态启停；官方立场是**用显式 handoff 取代 manager 模式** | **默认传全部对话历史** + handoff 消息 | **裁剪粒度最细**：`input_filter`（单 handoff）、`RunConfig.handoff_input_filter`（run 级）、`handoff_history_mapper`；`nest_handoff_history` 为 **opt-in beta 默认关闭**；但服务端托管历史（`conversation_id`/`previous_response_id`）**不支持** input filter | **两条独立通道**：`Session`（`get_items`/`add_items`，对话连续性）与 `RunContextWrapper`（应用 context，**永不发给模型**，含 usage/turn_input/审批记录） |\n\n## 2. 关键差异（5 条）\n\n**D1. 「隔离是默认」还是「共享是默认」——最根本的分野。**\nDeep Agents 把隔离当前提（子 Agent 独立 context，只回传结果）；LangGraph supervisor/handoff 与 OpenAI handoff 都**默认传完整历史**，隔离要靠额外配置；CrewAI 则是任务级 grounding（传前一任务输出而非全员对话）。后果：Deep Agents 主窗口天然不膨胀；LangGraph/OpenAI 在长链路下必然面对窗口饱和，OpenAI 至少提供了官方承认的缓解手段，LangGraph 的资料只描述了问题（[20] 上下文饱和）而无一手解法。\n\n**D2. 上下文裁剪是「一等 API」还是「架构副产品」。**\nOpenAI 有 handoff 级与 run 级两层 filter + 历史压缩 mapper，且明确了边界条件（与 input_filter 互斥、托管历史不支持）；Deep Agents 的裁剪通过架构（隔离）与 offloading 达成，没有「让子 Agent 只看部分历史」的开关；LangGraph 需自写 transform-wrapper；CrewAI 主要靠截断与记忆预算（多为二手）。后果：需要「同一会话里让 A 看全量、B 只看脱敏摘要」这类合规场景时，只有 OpenAI 的资料给出直接手段；Deep Agents 需要改变拓扑（拆成独立子 Agent）而非调参数。\n\n**D3. 委派控制流：工具化 vs 图化，决定可审计性与确定性。**\n四者都以「LLM 调工具」触发委派（CrewAI 的 DelegateWorkTool、LangGraph 的 transfer_to_*、Deep Agents 的子 Agent 即工具、OpenAI 的 handoff tool），差别在控制流由谁拥有：LangGraph 有显式 `Command` 路由与图结构，可静态读出拓扑；Deep Agents 返回 `CompiledStateGraph`，同样可回放但委派决策在 LLM 手里；CrewAI 由 manager LLM 动态规划且框架自动装配工具，**实践建议给 worker 设 `allow_delegation=False` 以防二次委派与无限循环**；OpenAI 显式拒绝 manager 层。后果：CrewAI 最省代码但控制最不透明，且 manager 每个任务的规划都产生额外 LLM 调用（成本与延迟）；OpenAI 的显式 handoff 让「谁在什么时候接管」成为可读代码。\n\n**D4. 状态通道是否与「模型可见上下文」分离。**\nOpenAI 明确把 Session（对话连续性）与 `RunContextWrapper`（应用依赖，永不发给模型）设计成两条通道，是四者中唯一把「状态」和「上下文」在概念上拆开的；Deep Agents 把状态分成 checkpoint（thread-scoped）+ 虚拟文件系统长期记忆；LangGraph 全部落在 state/channel 上，因此**共享 state 的便利与泄漏风险是同一件事**（专家 scratch 会泄漏给其他 agent，除非显式划分）；CrewAI 的记忆检索直接吃 token 预算。后果：跨 thread 续跑、审计回放、失败重试的干净程度不同；只有 OpenAI 资料说明了「不给模型看但要在 run 内传递」的东西放哪。\n\n**D5. 中间态（todo / scratch / 规划）的归属与可见性。**\nDeep Agents 是唯一把规划做成显式状态键的（`write_todos`、`todos`），且**每个 subagent 各自维护隔离的 todos**，仅 `write_todos` 工具对 general-purpose 子 Agent 可见（PR #4929）；LangGraph 的规划是 supervisor 节点，专家内部 scratch 留在自己 subgraph；CrewAI 无独立规划原语，规划 = manager 的隐式 LLM 行为；OpenAI 资料中无规划抽象。后果：长任务可观测性差异明显——Deep Agents 能读出「谁在做什么」，CrewAI 只能从 LLM 调用与 task 输出反推。\n\n## 3. 不确定之处与证据薄弱点\n\n- **一手文档覆盖不均**：Deep Agents、OpenAI handoff 有官方页；LangGraph 有官方 0.6.0 文档与 API 参考；CrewAI **几乎没有官方原文**（docs.crewai.com 的 Processes/Memory/Flows 未取得），其 3.2/3.3 大部分结论来自二手或竞品文案。\n- **可信度最低的几条**：CrewAI「30–50 轮后上下文退化、无强制终止机制」([30]，竞品对比站)；`token_budget_per_retrieval` 是否为官方参数；`write_todos` mirror 语义仅见于一个 PR 描述；「autonomous context compression」「SKILL.md 渐进式加载」主要来自二手。\n- **实质性缺口**：LangGraph checkpointer/`thread_id`/Store namespace 在多 agent 下的隔离语义，以及 `Send` fan-out 细节；OpenAI guardrails/sessions/tracing 默认行为与 \"agents as tools\" 原文；CrewAI Flows 与 Crew 的混用方式；Deep Agents `SubAgentMiddleware` 的确切参数签名。\n- **因此的推论强度**：D1（默认共享/隔离）证据较硬；D4、D5 依赖二手代码摘要，属方向性判断；「哪个框架并发更强」在本资料里**不足以判定**（只有 Deep Agents 官方与 `Send` 有并行表述，OpenAI「并行有限」为二手说法）。\n\n## 4. 选型建议（3 条）\n\n1. **长周期、重中间产物的研究/编码类任务 → Deep Agents**：隔离 + 虚拟文件系统 offloading + 分 agent 的 todo 隔离，正好压住「读了很多来源但主窗口不能爆」的场景；代价是拓扑必须围绕「一次性回传结果」来设计。\n2. **需要合规级上下文管控（同一会话中不同 agent 可见面不同）→ OpenAI Agents SDK**：`input_filter` / `RunConfig.handoff_input_filter` / `nest_handoff_history` 是资料中唯一成体系的裁剪 API；但若要服务端托管历史，就要放弃 filter 能力（需另起 run）。\n3. **需要可读的编排拓扑与自建持久化/人机回环 → LangGraph**：`Command` 路由、subgraph schema 与 checkpointer 提供最强的结构控制与可审计性；但必须自己补上下文档裁剪（transform-wrapper / 私有 input schema），否则 supervisor 会累积全量历史。**CrewAI 适合角色化、流程短、代码量优先的团队协作型任务**，但需给 worker 关掉 `allow_delegation`，并预期 manager 带来的额外 LLM 成本。\n",
+    "/research/report.md": "# 2026 年四大 Agent 框架多 Agent 协作设计对比\n\n**一句话结论**：四者的委派都由 LLM 调工具触发，真正的分野在上下文默认行为——Deep Agents 以隔离为前提，LangGraph 与 OpenAI Agents SDK 默认传全量历史，CrewAI 走任务级 grounding。\n\n| 框架 | 子 Agent 抽象 | 委派方式 | 上下文默认传递 | 可裁剪性 |\n|---|---|---|---|---|\n| Deep Agents | `SubAgentMiddleware` 把子 Agent 注册为工具 | 主 Agent 循环内 LLM 自行调用 | 架构性隔离，只回传结果 | 无裁剪开关，靠 offloading |\n| LangGraph | 独立 state schema 的 subgraph | supervisor + `Command` + `create_handoff_tool` | 完整消息历史 | 需自写 transform-wrapper |\n| CrewAI | 无 subagent，仅 crew 内 Agent(role/goal/backstory) | manager 经 `DelegateWorkTool` 委派 | 前一 Task 输出作为 grounding | 无 handoff 级 filter |\n| OpenAI Agents SDK | 无 subagent，`handoffs` 与 agent as tool | LLM 调 handoff tool，`is_enabled` 可动态启停 | 全部历史 + handoff 消息 | `input_filter`、`RunConfig.handoff_input_filter` |\n\n## 关键差异\n\n**1. 默认隔离还是默认共享。** Deep Agents 让子 Agent 在独立 context 中运行、只回传结果，主窗口天然不膨胀；LangGraph 的 `create_handoff_tool` 与 OpenAI 的 `handoffs` 默认把完整历史带给子 Agent。后果：长链路下后两者必然面对窗口饱和，而 LangGraph 资料只描述问题、无一手解法。\n\n**2. 裁剪是 API 还是架构副产品。** OpenAI 有 handoff 级与 run 级两层 filter，`nest_handoff_history` 为 opt-in beta、默认关闭，服务端托管历史不支持 filter；Deep Agents 靠隔离达成裁剪，没有「让子 Agent 只看部分历史」的开关。后果：同一会话中要求 A 看全量、B 只看摘要时，只有 OpenAI 给出直接手段。\n\n**3. 控制流归谁。** LangGraph 用 `Command` 路由把拓扑写成可静态读出的图；CrewAI 由 manager LLM 动态规划、框架自动装配工具，实践上须给 worker 设 `allow_delegation=False`；OpenAI 的立场是显式 handoff 取代 manager。后果：CrewAI 代码最省但最不透明，且每个任务的规划都是一次额外 LLM 调用。\n\n**4. 状态是否与模型可见上下文分离。** OpenAI 把 Session 与 `RunContextWrapper`（永不发给模型）拆成两条通道；LangGraph 全部压在 state/channel 上，共享的便利与泄漏风险是同一件事。后果：跨 thread 续跑与审计回放的干净程度不同。\n\n**5. 中间态归属。** Deep Agents 是唯一把规划做成显式状态键的（`write_todos`、`todos`），且各 subagent 的 todos 相互隔离；CrewAI 的规划只是 manager 的隐式行为，OpenAI 资料中无规划抽象。后果：长任务可观测性差距明显。\n\n## 选型建议\n\n长周期、重中间产物的研究与编码任务选 Deep Agents，代价是拓扑须围绕「一次性回传结果」设计；需要合规级上下文管控选 OpenAI Agents SDK，但若用服务端托管历史就要放弃 filter；需要可读拓扑与自建持久化、人机回环选 LangGraph，必须自行补上下文裁剪。CrewAI 适合角色化、流程短、代码量优先的团队协作，但须关掉 worker 的 `allow_delegation`，并预期 manager 带来的额外 LLM 成本。\n\n资料局限：CrewAI 相关证据多为二手或竞品文案，LangGraph checkpointer 的隔离语义、OpenAI「agents as tools」原文均属资料未覆盖，故并发强弱在此不足以判定。\n"
+  },
+  "final_reply": "简报已完成，路径：`/research/report.md`（约 775 字）。\n\n**一句话结论**：四个框架的委派机制都是由 LLM 调用工具来触发的；它们真正的区别在于，上下文默认行为不同——Deep Agents 默认以隔离为前提，LangGraph 与 OpenAI Agents SDK 默认传递完整历史，CrewAI 则按任务传递。\n\n三个环节的产物均已写入文件：\n- `/research/raw.md` — 四框架 × 三维度原始资料，42 条来源并标注官方/二手\n- `/research/analysis.md` — 5 个关键差异、对比矩阵与选型判断\n- `/research/report.md` — 最终 600-800 字对比简报\n\n需要提醒的资料缺口：CrewAI 官方文档原文基本未取得，其 `DelegateWorkTool`、`AskQuestionTool`、manager 自动创建等结论主要来自二手来源与竞品文案，引用前建议再到官方文档核对一遍。"
+}

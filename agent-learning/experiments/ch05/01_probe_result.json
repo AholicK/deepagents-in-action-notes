@@ -1,0 +1,102 @@
+{
+  "A_default_general_purpose": {
+    "task_tool_exists": true,
+    "available_agents_block": "- general-purpose: General-purpose agent for researching complex questions, searching for files and content, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries use this agent to perform the search for you. This agent has access to all tools as the main agent.",
+    "has_general_purpose": true,
+    "task_description_chars": 1287
+  },
+  "B_custom_subagents_in_description": {
+    "available_agents_block": "- general-purpose: General-purpose agent for researching complex questions, searching for files and content, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries use this agent to perform the search for you. This agent has access to all tools as the main agent.\n- collector: 从多个来源收集原始资料并写入 /research/raw.md，适合需要多次搜索的资料收集任务。\n- analyst: 读取 raw.md 做对比分析，提炼关键差异，写入 /research/analysis.md。\n- writer: 读取 analysis.md 撰写最终报告，写入 /research/report.md。",
+    "has_collector": true,
+    "has_analyst": true,
+    "has_writer": true,
+    "has_general_purpose": true,
+    "contains_descriptions": true
+  },
+  "C_system_prompt_not_inherited": {
+    "main_system_chars": 1425,
+    "main_system_head": "你是项目协调者（主 Agent 专属指令 MAIN-MARK）。把任务拆给子 Agent，自己只汇总结果。\n\n## `write_todos`\n\nYou have access to the `write_todos` tool to help you manage and plan complex objective",
+    "collector_system_chars": 51,
+    "collector_system_head": "你是资料收集员（子 Agent 专属指令 COLLECTOR-MARK）。只负责搜索和落盘，不写结论。",
+    "main_marker_in_main": true,
+    "main_marker_in_collector": false,
+    "collector_marker_in_collector": true
+  },
+  "D_tools_replacement": {
+    "main_bound": [
+      "ls",
+      "read_file",
+      "write_file",
+      "edit_file",
+      "delete",
+      "glob",
+      "grep",
+      "task",
+      "write_todos",
+      "internet_search",
+      "send_email"
+    ],
+    "collector_bound": [
+      "ls",
+      "read_file",
+      "write_file",
+      "edit_file",
+      "delete",
+      "glob",
+      "grep",
+      "internet_search"
+    ],
+    "analyst_bound": [
+      "ls",
+      "read_file",
+      "write_file",
+      "edit_file",
+      "delete",
+      "glob",
+      "grep",
+      "internet_search",
+      "send_email"
+    ],
+    "writer_bound": [
+      "ls",
+      "read_file",
+      "write_file",
+      "edit_file",
+      "delete",
+      "glob",
+      "grep"
+    ],
+    "collector_has_send_email": false,
+    "analyst_has_send_email": true,
+    "writer_has_internet_search": false
+  },
+  "E_todo_not_inherited": {
+    "main_has_write_todos": true,
+    "collector_has_write_todos": false,
+    "analyst_has_write_todos": false,
+    "writer_has_write_todos": false
+  },
+  "F_child_sees_only_description": {
+    "collector_first_input": [
+      {
+        "type": "system",
+        "chars": 51,
+        "head": "你是资料收集员（子 Agent 专属指令 COLLECTOR-MARK）。只负责搜索和落盘，不写结论。"
+      },
+      {
+        "type": "human",
+        "chars": 83,
+        "head": "收集 Deep Agents / LangGraph / CrewAI 三家的多 Agent 设计资料，写入 /research/raw.md，返回 5 条以内要点。"
+      }
+    ],
+    "message_count": 2,
+    "types": [
+      "system",
+      "human"
+    ],
+    "only_system_and_one_human": true,
+    "human_count": 1,
+    "human_head": "收集 Deep Agents / LangGraph / CrewAI 三家的多 Agent 设计资料，写入 /research/raw.md，返回 5 条以内要点。"
+  },
+  "main_result_message_count": 8
+}

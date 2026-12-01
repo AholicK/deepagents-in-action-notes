@@ -1,0 +1,99 @@
+{
+  "A_middle_trace_isolated": {
+    "tree_tool_sequence": [
+      "write_todos",
+      "task",
+      "lookup_case",
+      "lookup_case",
+      "write_todos",
+      "write_file",
+      "read_file"
+    ],
+    "context_tool_messages_after_turn1": [
+      "write_todos",
+      "task"
+    ],
+    "tree_calls": 7,
+    "context_tool_calls": 2,
+    "lookup_case_calls_in_tree": 2,
+    "lookup_case_in_context": false
+  },
+  "B_only_final_text": {
+    "task_tool_message": "方案 B 满足约束，报告位于 /research/report.md。",
+    "chars": 35,
+    "contains_case_material": false,
+    "equals_sub_last_line": true
+  },
+  "C_files_shared": {
+    "file_keys": [
+      "/research/report.md"
+    ],
+    "report_chars": 96,
+    "has_all_labels": true
+  },
+  "D_read_needed": {
+    "turn1_context_has_report_body": false,
+    "read_format": "numbered_lines",
+    "turn2_read_file_head": "1  [A] p95 420 ms，错误率 0.4%。\n2  [B] p95 95 ms，错误率 0.6%。\n3  [约束] p95 <150 ms；最多延迟5分钟；错误率 <1%。\n4  结论：方案 B 满足约束。",
+    "turn2_contains_all_report_lines": true
+  },
+  "E_todo_not_returned": {
+    "main_todos_after_turn1": [
+      {
+        "content": "委派 cache-plan 研究",
+        "status": "in_progress"
+      }
+    ],
+    "contains_child_todo": false
+  },
+  "F_history_isolated": {
+    "sub_first_input_types": [
+      "system",
+      "human"
+    ],
+    "only_system_and_one_human": true,
+    "sub_sees_main_prompt": false,
+    "sub_sees_own_prompt": true
+  },
+  "main_messages": [
+    {
+      "type": "human",
+      "chars": 48,
+      "tool_calls": []
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "write_todos"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 79,
+      "tool_calls": [],
+      "name": "write_todos",
+      "head": "Updated todo list to [{'content': '委派 cache-plan 研究', 'status': 'in_progress'}]"
+    },
+    {
+      "type": "ai",
+      "chars": 0,
+      "tool_calls": [
+        "task"
+      ]
+    },
+    {
+      "type": "tool",
+      "chars": 35,
+      "tool_calls": [],
+      "name": "task",
+      "head": "方案 B 满足约束，报告位于 /research/report.md。"
+    },
+    {
+      "type": "ai",
+      "chars": 25,
+      "tool_calls": [],
+      "head": "已委派 researcher，报告已写入共享状态。"
+    }
+  ]
+}

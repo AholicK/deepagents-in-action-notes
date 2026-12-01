@@ -1,6 +1,6 @@
 # DeepAgents in Action · 学习笔记
 
-跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch04 + ch06–ch07** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转、异步子 Agent 生命周期、Skills 渐进式披露。
+跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch07** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转、子 Agent 委派与上下文隔离、异步子 Agent 生命周期、Skills 渐进式披露。
 
 > English version: [README.en.md](README.en.md)
 > **想一次读完 ch01–ch02？看单篇合订版：[agent-learning/notes/ch01-ch02-notes.md](agent-learning/notes/ch01-ch02-notes.md)**
@@ -36,6 +36,7 @@
     │   ├── ch01-ch02-notes.md           ⭐ 单篇合订版（一次读完 ch01+ch02）
     │   ├── ch03-virtual-filesystem.md   ⭐ ch03 单篇合订版（文件系统 + 四种后端实测）
     │   ├── ch04-task-planning.md        ⭐ ch04 单篇合订版（write_todos + 清单流转 + 复盘）
+    │   ├── ch05-subagents.md            ⭐ ch05 单篇合订版（子 Agent 委派 + 上下文隔离）
     │   ├── ch06-ch07-async-subagents-skills.md ⭐ ch06+ch07 单篇合订版（异步生命周期 + Skills）
     │   ├── ch01-agent-harness.md        三层架构 + 源码级核对（图节点/中间件顺序）
     │   ├── ch02-quickstart.md           第一个 Agent + 三要素→JSON Schema 实测
@@ -55,6 +56,12 @@
     │   │   ├── 02_run_planning.py       5 步任务 + 清单时间线
     │   │   ├── 03_run_harness_report.py 官方示例 + Trace + 自动复盘
     │   │   ├── 03b_fix_trace.py         补查 trace + 实体级覆盖检查
+    │   │   └── 0*.json                  每次运行的原始结果
+    │   ├── ch05/
+    │   │   ├── common.py                模型/搜索/工具调用记录器/剧本模型
+    │   │   ├── 01_probe_subagent.py     六条继承规则（零 token 探针）
+    │   │   ├── 02_run_pipeline.py       收集 → 分析 → 写作 三子 Agent 流水线
+    │   │   ├── 03_verify_isolation.py   隔离/共享的六个硬事实（零 token）
     │   │   └── 0*.json                  每次运行的原始结果
     │   └── ch06/
     │       ├── langgraph.json           注册 supervisor / researcher / slow_analyst
@@ -106,6 +113,17 @@
 | 清单闭合**不稳定**：任务① 末项停在 `in_progress`，任务② 5/5 全 `completed`（同模型同类任务） | 两次运行 `final_todos` |
 | **82% 时间在 LLM**：7 次调用 83.1 s / 总 101.1 s；搜索 12 次不是瓶颈 | LangSmith trace `01a21180-…` |
 
+## ch05 的 6 个硬结论（实测，非转述）
+
+| 结论 | 证据 |
+|---|---|
+| 子 Agent 的 `messages` 被**整条替换**成一条 `HumanMessage(description)`——主对话历史、主 system prompt、之前的工具结果全看不到 | 剧本模型捕获子 Agent 首次输入只有 `['system','human']`；源码 `_validate_and_prepare_state` |
+| `_EXCLUDED_STATE_KEYS = {messages, todos, structured_response}`；`files` **不在**其中 → 消息隔离、文件共享 | 源码 + 03 实测：主 state 有 `/research/report.md`，但第一轮上下文没有正文 |
+| 输出侧只倒着取**最后一条非空 AI 文本**包装成 `ToolMessage` | 03：`task` 返回 `"方案 B 满足约束…"`，不含原始资料；02：23 次工具调用 → 主上下文 7 条工具结果 |
+| `system_prompt` 不继承（主 1,425 字符 / 子 51 字符）；`tools` 显式指定**完全替换**、不指定则继承；`TodoListMiddleware` 不继承 | `01_probe_result.json` 六条规则全绿；analyst 不写 `tools` 拿到主 Agent 全部 9 个工具 |
+| 三子 Agent 流水线：**231.8s / 21 次 LLM / 23 次工具**；主上下文 **3,267 字符**，三个产物文件 **23,360 字符** | `02_pipeline_result.json` 时间线与两组账 |
+| 提示词约束不是硬保证：collector 被要求「最多搜 3 次」，实际搜了 **9 次**并自行改 `max_results_n=6` | `02_pipeline_result.json` 的 `tree_tool_events` |
+
 ## ch06–ch07 的 7 个硬结论（实测，非转述）
 
 | 结论 | 证据 |
@@ -125,6 +143,7 @@
 - 定位并修复模板 **2 个真实缺陷**（state 膨胀、run 状态不回收）
 - 源码级核对 ch01–ch02 的 6 个可验证断言，**全部与本地 0.7.8 一致**（默认模型 / 默认提示词 / 默认工具数 / 中间件顺序 / 参数总数 / `execute` 为何缺席）
 - ch04 跑通 **2 次**多步研究（77.3s / 101.1s），逐步记录清单时间线；把 `write_todos` 的 5 条说明书指令与 4 种实际现象一一对上
+- ch05 跑通「收集 → 分析 → 写作」三子 Agent 流水线（**231.8s / 23 次工具调用**），用两组账证明上下文隔离：主上下文 **3,267 字符** vs 三个产物文件 **23,360 字符**；零 token 探针钉死 6 条继承规则
 - ch06 跑通 **9 轮**异步生命周期：start 2.31s 返回 / update 打断续跑 / 并行 2 任务 / cancel 取证；ch07 的 Skills 演示 **7 条断言全 PASS**
 
 ## 一句话速查：5 个坑
