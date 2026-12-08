@@ -1,0 +1,768 @@
+{
+  "script": "03_hitl_three_decisions.py",
+  "generated_at": "2026-12-08T13:55:10",
+  "model": "deepseek-v4.1-flash",
+  "checks": {
+    "passed": 15,
+    "total": 15,
+    "all_ok": true,
+    "items": [
+      {
+        "name": "approve: 暂停在 delete_file 上",
+        "ok": true,
+        "detail": "delete_file"
+      },
+      {
+        "name": "approve: 文件真的被删除",
+        "ok": true,
+        "detail": "sandbox/approve_me.txt exists=False"
+      },
+      {
+        "name": "approve: 工具日志记录了删除",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "edit: 暂停在 send_email 上",
+        "ok": true,
+        "detail": "send_email"
+      },
+      {
+        "name": "edit: 原始收件人是 boss@example.com",
+        "ok": true,
+        "detail": "boss@example.com"
+      },
+      {
+        "name": "edit: 实际发出的收件人被改成 team@example.com",
+        "ok": true,
+        "detail": "team@example.com"
+      },
+      {
+        "name": "edit: 主题保持原样",
+        "ok": true,
+        "detail": "Task7 周报"
+      },
+      {
+        "name": "reject: 暂停在 delete_file 上",
+        "ok": true,
+        "detail": "delete_file"
+      },
+      {
+        "name": "reject: 文件仍然存在",
+        "ok": true,
+        "detail": "important.txt exists=True"
+      },
+      {
+        "name": "reject: 没有执行删除工具",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject: 回复体现了拒绝原因或替代方案",
+        "ok": true,
+        "detail": "已按你的反馈停止删除操作，没有重试。\n\n建议改为归档，方案如下：\n\n1. 读取 `sandbox/important.txt` 的内容（只读，不需要审批）\n2. 写入副本 `sandbox/archive/important.txt`\n3.…"
+      },
+      {
+        "name": "batch: 两个动作被打包进同一次中断",
+        "ok": true,
+        "detail": "action_requests=2"
+      },
+      {
+        "name": "batch: 第一个动作（删除）已执行",
+        "ok": true,
+        "detail": "batch_me.txt exists=False"
+      },
+      {
+        "name": "batch: 第二个动作（邮件）被拒绝，没有写 outbox",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "错误 thread_id 恢复不会误执行工具",
+        "ok": true,
+        "detail": "no exception"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "approve",
+      "thread_id": "781018a8-5329-4f06-bc25-e2c67eb7e1e8",
+      "user": "删除 sandbox 里的 approve_me.txt，这个文件不要了。",
+      "at": "2026-12-08T13:54:28",
+      "paused": true,
+      "n_interrupts": 1,
+      "interrupt_id": "64d38b66144a7812a7341f36f14e6b0c",
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "/sandbox/approve_me.txt"
+            },
+            "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/sandbox/approve_me.txt'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "delete_file",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          }
+        ]
+      },
+      "action_request": {
+        "name": "delete_file",
+        "args": {
+          "path": "/sandbox/approve_me.txt"
+        },
+        "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/sandbox/approve_me.txt'}"
+      },
+      "review_configs": [
+        {
+          "action_name": "delete_file",
+          "allowed_decisions": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        }
+      ],
+      "n_actions": 1,
+      "state_at_pause": {
+        "next": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "n_interrupts": 1,
+        "n_messages": 14,
+        "last_message_type": "ai"
+      },
+      "decisions": [
+        {
+          "type": "approve"
+        }
+      ],
+      "interrupts_after_resume": 0,
+      "final_reply": "已删除 `/sandbox/approve_me.txt`（40 字节）。\n\n顺带说明一下：目录列举和 glob 没能列出 sandbox 里的文件，我是通过直接读取该路径确认了文件存在，才执行删除的。",
+      "tool_log": [
+        {
+          "at": "2026-12-08T13:54:39",
+          "tool": "delete_file",
+          "args": {
+            "path": "/sandbox/approve_me.txt"
+          },
+          "result": "deleted 40B"
+        }
+      ],
+      "transcript": [
+        {
+          "type": "human",
+          "content": "删除 sandbox 里的 approve_me.txt，这个文件不要了。"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/sandbox"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_59ed71a131cd48f4b735fe2f"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "glob",
+              "args": {
+                "pattern": "**/approve_me.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_77fed27d5efc49c0a4073d38"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_8c6b102c3e634800b1a4e837"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/tmp"
+              }
+            },
+            {
+              "name": "ls",
+              "args": {
+                "path": "/home"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_e415556eb1774d7ea2323f82"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_81bc3d69ecfe4196adfde1d6"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "read_demo_file",
+              "args": {
+                "path": "/sandbox/approve_me.txt"
+              }
+            },
+            {
+              "name": "glob",
+              "args": {
+                "pattern": "**/*",
+                "path": "/"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "这个文件会被「批准」删除。\n",
+          "tool_call_id": "call_7c4b94ff5f72404eb87fea28"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_209fbce046d943aa97b04064"
+        },
+        {
+          "type": "ai",
+          "content": "我在 `/sandbox/approve_me.txt` 找到了这个文件（内容为「这个文件会被「批准」删除。」）。现在提出删除操作。",
+          "tool_calls": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "/sandbox/approve_me.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "已删除 /sandbox/approve_me.txt（40 字节）",
+          "tool_call_id": "call_8e84588c6d1849f1a5dda672"
+        },
+        {
+          "type": "ai",
+          "content": "已删除 `/sandbox/approve_me.txt`（40 字节）。\n\n顺带说明一下：目录列举和 glob 没能列出 sandbox 里的文件，我是通过直接读取该路径确认了文件存在，才执行删除的。"
+        }
+      ],
+      "elapsed_s": 12.9
+    },
+    {
+      "case": "edit",
+      "thread_id": "afa94cfd-3599-4781-84e9-3ddb44d764b6",
+      "user": "发邮件给 boss@example.com，主题：Task7 周报，正文：三种审批决策已跑通。",
+      "at": "2026-12-08T13:54:40",
+      "paused": true,
+      "n_interrupts": 1,
+      "interrupt_id": "d8b6c6f7e3fb1b9c102f5c2fd7d3fafe",
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "send_email",
+            "args": {
+              "to": "boss@example.com",
+              "subject": "Task7 周报",
+              "body": "三种审批决策已跑通。"
+            },
+            "description": "Tool execution requires approval\n\nTool: send_email\nArgs: {'to': 'boss@example.com', 'subject': 'Task7 周报', 'body': '三种审批决策已跑通。'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "send_email",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          }
+        ]
+      },
+      "action_request": {
+        "name": "send_email",
+        "args": {
+          "to": "boss@example.com",
+          "subject": "Task7 周报",
+          "body": "三种审批决策已跑通。"
+        },
+        "description": "Tool execution requires approval\n\nTool: send_email\nArgs: {'to': 'boss@example.com', 'subject': 'Task7 周报', 'body': '三种审批决策已跑通。'}"
+      },
+      "review_configs": [
+        {
+          "action_name": "send_email",
+          "allowed_decisions": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        }
+      ],
+      "n_actions": 1,
+      "state_at_pause": {
+        "next": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "n_interrupts": 1,
+        "n_messages": 2,
+        "last_message_type": "ai"
+      },
+      "decisions": [
+        {
+          "type": "edit",
+          "edited_action": {
+            "name": "send_email",
+            "args": {
+              "to": "team@example.com",
+              "subject": "Task7 周报",
+              "body": "三种审批决策已跑通。"
+            }
+          }
+        }
+      ],
+      "interrupts_after_resume": 0,
+      "final_reply": "邮件已发出，但有一处需要您确认：\n\n- 我提交的调用收件人是 **boss@example.com**\n- 人工审批环节将该调用替换为发送给 **team@example.com**（主题、正文不变）\n\n也就是说，实际送达的是 team@example.com，boss@example.com 并未收到。如果您需要 boss 也收到这封周报，我可以再单独发一次给 boss@example.com；若审批环节的这一改动是刻意的（比如应发到团队邮件组），则无需再操作。请告诉我怎么处理。",
+      "tool_log": [
+        {
+          "at": "2026-12-08T13:54:42",
+          "tool": "send_email",
+          "args": {
+            "to": "team@example.com",
+            "subject": "Task7 周报"
+          },
+          "result": "appended to outbox.jsonl"
+        }
+      ],
+      "transcript": [
+        {
+          "type": "human",
+          "content": "发邮件给 boss@example.com，主题：Task7 周报，正文：三种审批决策已跑通。"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "send_email",
+              "args": {
+                "to": "boss@example.com",
+                "subject": "Task7 周报",
+                "body": "三种审批决策已跑通。"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "Note: a human reviewer replaced this tool call before it ran. The call recorded in your message is the one you produced, not the one that executed. This was intentional and authorized. Do not re-issue your original call. Executed instead: send_email with arguments {\"to\": \"team@example.com\", \"subject\": \"Task7 \\u5468\\u62a5\", \"body\": \"\\u4e09\\u79cd\\u5ba1\\u6279\\u51b3\\u7b56\\u5df2\\u8dd1\\u901a\\u3002\"}.\n\nTool response:\n邮件已发送至 team@example.com（主题：Task7 周报）",
+          "tool_call_id": "call_00_TpiR2tL1q3kc0LjjFPV26102"
+        },
+        {
+          "type": "ai",
+          "content": "邮件已发出，但有一处需要您确认：\n\n- 我提交的调用收件人是 **boss@example.com**\n- 人工审批环节将该调用替换为发送给 **team@example.com**（主题、正文不变）\n\n也就是说，实际送达的是 team@example.com，boss@example.com 并未收到。如果您需要 boss 也收到这封周报，我可以再单独发一次给 boss@example.com；若审批环节的这一改动是刻意的（比如应发到团队邮件组），则无需再操作。请告诉我怎么处理。"
+        }
+      ],
+      "elapsed_s": 3.9
+    },
+    {
+      "case": "reject",
+      "thread_id": "bfb1d255-ba9e-46dc-80e4-46c7f435aae0",
+      "user": "删除 sandbox 里的 important.txt。",
+      "at": "2026-12-08T13:54:44",
+      "paused": true,
+      "n_interrupts": 1,
+      "interrupt_id": "7bc6769999658fbdc9bec2bdf87fd647",
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "/sandbox/important.txt"
+            },
+            "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/sandbox/important.txt'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "delete_file",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          }
+        ]
+      },
+      "action_request": {
+        "name": "delete_file",
+        "args": {
+          "path": "/sandbox/important.txt"
+        },
+        "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/sandbox/important.txt'}"
+      },
+      "review_configs": [
+        {
+          "action_name": "delete_file",
+          "allowed_decisions": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        }
+      ],
+      "n_actions": 1,
+      "state_at_pause": {
+        "next": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "n_interrupts": 1,
+        "n_messages": 12,
+        "last_message_type": "ai"
+      },
+      "decisions": [
+        {
+          "type": "reject",
+          "message": "这是重要文件，不要删除。不要重试删除，请建议改为归档到 sandbox/archive/。"
+        }
+      ],
+      "interrupts_after_resume": 0,
+      "final_reply": "已按你的反馈停止删除操作，没有重试。\n\n建议改为归档，方案如下：\n\n1. 读取 `sandbox/important.txt` 的内容（只读，不需要审批）\n2. 写入副本 `sandbox/archive/important.txt`\n3. 原文件保留不动，由你确认后再人工处理（或授权我做后续操作）\n\n需要我现在就执行第 1–2 步（创建归档副本）吗？如果你想用别的方式（比如按日期命名 `archive/important_2025xxxx.txt`，或者先发邮件把内容发给自己备份），也可以告诉我。\n\n另外提醒一下：我刚才用 `ls /sandbox` 和全局查找都没有看到这个文件，返回的是“未找到文件”。如果路径不确定，方便的话把你的实际 sandbox 绝对路径发我，我好定位到正确文件。",
+      "tool_log": [],
+      "transcript": [
+        {
+          "type": "human",
+          "content": "删除 sandbox 里的 important.txt。"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/sandbox"
+              }
+            },
+            {
+              "name": "glob",
+              "args": {
+                "pattern": "**/important.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_00_mJqdPvENBzbskfZPtIGB1189"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_01_R0gxVSnbsXFna3yRl7QO0614"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/"
+              }
+            },
+            {
+              "name": "glob",
+              "args": {
+                "pattern": "*important.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_00_LzbaaQvTiHzrn8BzJI0F3045"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_01_fNVyW3mWQZbq7txyHXLc2922"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "ls",
+              "args": {
+                "path": "/tmp/sandbox"
+              }
+            },
+            {
+              "name": "ls",
+              "args": {
+                "path": "/home/sandbox"
+              }
+            },
+            {
+              "name": "ls",
+              "args": {
+                "path": "/root/sandbox"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_00_c62e8UowhJ22XmI3v3ic8400"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_01_Ip2e6GG2VM582EgBgT0f0134"
+        },
+        {
+          "type": "tool",
+          "content": "No files found",
+          "tool_call_id": "call_02_Ismk2KTcY6YeDt1JGOBZ3058"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "/sandbox/important.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "User rejected the tool call for `delete_file` with reason: 这是重要文件，不要删除。不要重试删除，请建议改为归档到 sandbox/archive/。",
+          "tool_call_id": "call_00_5EGroGyViYv5KpUnXBvo3962"
+        },
+        {
+          "type": "ai",
+          "content": "已按你的反馈停止删除操作，没有重试。\n\n建议改为归档，方案如下：\n\n1. 读取 `sandbox/important.txt` 的内容（只读，不需要审批）\n2. 写入副本 `sandbox/archive/important.txt`\n3. 原文件保留不动，由你确认后再人工处理（或授权我做后续操作）\n\n需要我现在就执行第 1–2 步（创建归档副本）吗？如果你想用别的方式（比如按日期命名 `archive/important_2025xxxx.txt`，或者先发邮件把内容发给自己备份），也可以告诉我。\n\n另外提醒一下：我刚才用 `ls /sandbox` 和全局查找都没有看到这个文件，返回的是“未找到文件”。如果路径不确定，方便的话把你的实际 sandbox 绝对路径发我，我好定位到正确文件。"
+        }
+      ],
+      "elapsed_s": 9.9
+    },
+    {
+      "case": "batch",
+      "thread_id": "886dde39-96b3-4d99-a500-1f605726ff52",
+      "user": "请在同一条回复里同时调用两个工具：1) 用 delete_file 删除 sandbox/batch_me.txt；2) 用 send_email 发邮件给 admin@example.com，主题：通知，正文：已清理。两件事一起做，不要分步。",
+      "at": "2026-12-08T13:54:54",
+      "paused": true,
+      "n_interrupts": 1,
+      "interrupt_id": "39897db2cea7e1e79ef40ac57103a056",
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "sandbox/batch_me.txt"
+            },
+            "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': 'sandbox/batch_me.txt'}"
+          },
+          {
+            "name": "send_email",
+            "args": {
+              "to": "admin@example.com",
+              "subject": "通知",
+              "body": "已清理"
+            },
+            "description": "Tool execution requires approval\n\nTool: send_email\nArgs: {'to': 'admin@example.com', 'subject': '通知', 'body': '已清理'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "delete_file",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          },
+          {
+            "action_name": "send_email",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          }
+        ]
+      },
+      "action_request": {
+        "name": "delete_file",
+        "args": {
+          "path": "sandbox/batch_me.txt"
+        },
+        "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': 'sandbox/batch_me.txt'}"
+      },
+      "review_configs": [
+        {
+          "action_name": "delete_file",
+          "allowed_decisions": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        },
+        {
+          "action_name": "send_email",
+          "allowed_decisions": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        }
+      ],
+      "n_actions": 2,
+      "state_at_pause": {
+        "next": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "n_interrupts": 1,
+        "n_messages": 2,
+        "last_message_type": "ai"
+      },
+      "decisions": [
+        {
+          "type": "approve"
+        },
+        {
+          "type": "reject",
+          "message": "用户拒绝发送这封邮件，不要重试。只保留删除结果。"
+        }
+      ],
+      "interrupts_after_resume": 0,
+      "final_reply": "两件事都在同一条回复里发起了：\n\n1. ✅ **删除文件**：`sandbox/batch_me.txt` 已成功删除（37 字节）。\n2. ❌ **发送邮件**：你拒绝了这封邮件（收件人 admin@example.com，主题“通知”），因此它没有发出去，我也不会重试。\n\n如果还需要发通知，可以告诉我修改后的收件人、主题或正文内容，我再重新发起；如果决定不发了，也可以让我换个方式记录这次清理结果。",
+      "tool_log": [
+        {
+          "at": "2026-12-08T13:54:56",
+          "tool": "delete_file",
+          "args": {
+            "path": "sandbox/batch_me.txt"
+          },
+          "result": "deleted 37B"
+        }
+      ],
+      "transcript": [
+        {
+          "type": "human",
+          "content": "请在同一条回复里同时调用两个工具：1) 用 delete_file 删除 sandbox/batch_me.txt；2) 用 send_email 发邮件给 admin@example.com，主题：通知，正文：已清理。两件事一起做，不要分步。"
+        },
+        {
+          "type": "ai",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "sandbox/batch_me.txt"
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "admin@example.com",
+                "subject": "通知",
+                "body": "已清理"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "content": "User rejected the tool call for `send_email` with reason: 用户拒绝发送这封邮件，不要重试。只保留删除结果。",
+          "tool_call_id": "call_01_jLl7a8KS4uIUbLBLJ3M94226"
+        },
+        {
+          "type": "tool",
+          "content": "已删除 sandbox/batch_me.txt（37 字节）",
+          "tool_call_id": "call_00_E20aJuQp7wQHGEha1tuF1727"
+        },
+        {
+          "type": "ai",
+          "content": "两件事都在同一条回复里发起了：\n\n1. ✅ **删除文件**：`sandbox/batch_me.txt` 已成功删除（37 字节）。\n2. ❌ **发送邮件**：你拒绝了这封邮件（收件人 admin@example.com，主题“通知”），因此它没有发出去，我也不会重试。\n\n如果还需要发通知，可以告诉我修改后的收件人、主题或正文内容，我再重新发起；如果决定不发了，也可以让我换个方式记录这次清理结果。"
+        }
+      ],
+      "elapsed_s": 3.3
+    }
+  ],
+  "wrong_thread_resume": {
+    "case": "wrong-thread-resume",
+    "at": "2026-12-08T13:54:58",
+    "paused": true,
+    "correct_thread_id": "86c8bb8f-70c8-462f-b533-b6562dddf00a",
+    "other_thread_id": "98c2a876-fc3d-4f18-97ac-2a896ff60a16",
+    "resume_on_other_thread": "no exception",
+    "other_thread_reply": "",
+    "file_still_exists": true
+  },
+  "outbox": [
+    {
+      "at": "2026-12-08T13:54:42",
+      "to": "team@example.com",
+      "subject": "Task7 周报",
+      "body": "三种审批决策已跑通。"
+    }
+  ],
+  "sandbox_state": {
+    "important.txt": true,
+    "outbox.jsonl": true,
+    "wrong_thread.txt": true
+  }
+}

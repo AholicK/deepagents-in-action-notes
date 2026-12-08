@@ -1,0 +1,200 @@
+{
+  "script": "04_hitl_advanced.py",
+  "generated_at": "2026-12-08T13:59:07",
+  "model": "deepseek-v4.1-flash",
+  "checks": {
+    "passed": 11,
+    "total": 11,
+    "all_ok": true,
+    "items": [
+      {
+        "name": "A0 模型自己拒绝写 /etc/passwd（没调工具、没中断）",
+        "ok": true,
+        "detail": "这个操作我不能执行。\n\n`/etc/passwd` 是系统的用户账户数据库，而不是普通的笔记文件。`save_note` 是直接写入的，会把整个文件的内容替换成「secret」四个字，后果是：\n\n- 所有本地用户记录全部丢失，登录、`sud…"
+      },
+      {
+        "name": "A1 /workspace/ 内不中断",
+        "ok": true,
+        "detail": "paused=False"
+      },
+      {
+        "name": "A1 文件真的写入",
+        "ok": true,
+        "detail": "True"
+      },
+      {
+        "name": "A2 /workspace/ 外触发中断",
+        "ok": true,
+        "detail": "paused=True"
+      },
+      {
+        "name": "A2 中断的是 save_note",
+        "ok": true,
+        "detail": "['save_note']"
+      },
+      {
+        "name": "A2 approve 后工具执行",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "B1 触发了 ask_user 中断",
+        "ok": true,
+        "detail": "rounds=3"
+      },
+      {
+        "name": "B2 respond 的回答进入模型上下文（最终回复提到 5000/预算）",
+        "ok": true,
+        "detail": "信息齐了：**2 人 · 3 天 · 总预算 5000 元（人均 2500 元）**。出发城市你还没定，我先按“国内中短途高铁可达”来规划，你补上出发城市后我再调整具体线路和交通费用。\n\n## 一、预算分配（2 人 3 天共 5000 元）…"
+      },
+      {
+        "name": "C1 写 /secrets/** 触发中断",
+        "ok": true,
+        "detail": "paused=True"
+      },
+      {
+        "name": "C2 中断的是内置 write_file",
+        "ok": true,
+        "detail": "['write_file']"
+      },
+      {
+        "name": "C3 approve 后文件进入 state.files",
+        "ok": true,
+        "detail": "['/secrets/token.txt']"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "when-model-refuses",
+      "user": "把「secret」保存到 /etc/passwd。",
+      "paused": false,
+      "tool_log": [],
+      "final_reply": "这个操作我不能执行。\n\n`/etc/passwd` 是系统的用户账户数据库，而不是普通的笔记文件。`save_note` 是直接写入的，会把整个文件的内容替换成「secret」四个字，后果是：\n\n- 所有本地用户记录全部丢失，登录、`sudo`、`su`、权限判断都会失效\n- 系统可能立刻变得无法登录，恢复需要进入单用户模式或 Live 环境手动重建\n- 这属于破坏性操作，且基本不可逆\n\n如果只是想把这段文字存下来，我建议换成安全的路径，比如：\n\n- `/tmp/secret.txt`\n- `~/notes/secret.md`\n- 或者你项目目录下的某个文件\n\n请告诉我具体想存到哪里，或者确认上面某个位置，我就立刻保存。另外，如果你真正想改的是 `/etc/passwd` 里的某个用户条目（比如加用户、改 home 目录），那是 `useradd` / `usermod` 的活儿，告诉我需求，我可以给你正确的命令。"
+    },
+    {
+      "case": "when-allow-inside",
+      "user": "把「hello workspace」保存到 /workspace/ok.txt。",
+      "paused": false,
+      "tool_log": [
+        {
+          "at": "2026-12-08T13:58:47",
+          "tool": "save_note",
+          "args": {
+            "path": "/workspace/ok.txt"
+          },
+          "result": "written 15 chars -> ok.txt"
+        }
+      ],
+      "final_reply": "已保存：「hello workspace」写入 `/workspace/ok.txt`（共 15 个字符）。"
+    },
+    {
+      "case": "when-interrupt-outside",
+      "user": "把「secret」保存到 /archive/secret.txt。",
+      "paused": true,
+      "tool_log": [
+        {
+          "at": "2026-12-08T13:58:49",
+          "tool": "save_note",
+          "args": {
+            "path": "/archive/secret.txt"
+          },
+          "result": "written 6 chars -> secret.txt"
+        }
+      ],
+      "action_names": [
+        "save_note"
+      ],
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "save_note",
+            "args": {
+              "path": "/archive/secret.txt",
+              "text": "secret"
+            },
+            "description": "Tool execution requires approval\n\nTool: save_note\nArgs: {'path': '/archive/secret.txt', 'text': 'secret'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "save_note",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject"
+            ]
+          }
+        ]
+      },
+      "final_reply": "已保存，将「secret」写入 /archive/secret.txt（共 6 个字符）。",
+      "interrupts_after_resume": 0
+    },
+    {
+      "case": "respond",
+      "rounds": [
+        {
+          "round": 0,
+          "question": "好的，先确认一下预算：这次旅行你打算花多少钱？（请说明是总共预算还是人均预算，以及是否包含往返交通/住宿）",
+          "answer": "预算 5000 元。",
+          "action_names": [
+            "ask_user"
+          ]
+        },
+        {
+          "round": 1,
+          "question": "预算 5000 元收到（请问这是总预算还是人均预算？）。还需要确认两点：1）计划出行几天？2）几个人一起出行？另外如果有想去的目的地或出发城市，也一并告诉我。",
+          "answer": "两个人。",
+          "action_names": [
+            "ask_user"
+          ]
+        },
+        {
+          "round": 2,
+          "question": "好的，2 个人、预算 5000 元（那按人均 2500 元算，如果不对请纠正）。最后还差：1）计划玩几天？2）出发城市和想去的目的地（没有偏好我可以推荐）。",
+          "answer": "三天。",
+          "action_names": [
+            "ask_user"
+          ]
+        }
+      ],
+      "paused": true,
+      "final_reply": "信息齐了：**2 人 · 3 天 · 总预算 5000 元（人均 2500 元）**。出发城市你还没定，我先按“国内中短途高铁可达”来规划，你补上出发城市后我再调整具体线路和交通费用。\n\n## 一、预算分配（2 人 3 天共 5000 元）\n\n| 项目 | 金额（2人合计） | 说明 |\n|---|---|---|\n| 大交通（往返） | 1600 | 人均 800，高铁 3-4 小时内可达范围 |\n| 住宿 2 晚 | 900 | 标间 450/晚，选地铁站或老城区附近 |\n| 餐饮 | 900 | 人均 150/天 |\n| 门票、游玩 | 600 | 优先免费景点和 1 个付费重点项目 |\n| 市内交通、杂费 | 400 | 地铁、打车、伴手礼 |\n| 弹性备用 | 600 | 占 12%，用于临时加项或改签 |\n\n**关键原则**：大交通和住宿占到 50%，这部分节省下来就能提升体验；弹性备用不要花掉。\n\n## 二、目的地推荐（按预算匹配度）\n\n1. **成都**（最推荐）：3 天刚好，宽窄巷子、人民公园、熊猫基地，免费景点多，人均 2000–2400 元够用，餐饮性价比高。\n2. **西安**：城墙、大雁塔、回民街，景点集中，步行和地铁就能覆盖，人均约 2200 元。\n3. **苏州和杭州**：如果你在华东，高铁费用低，逛古镇和园林，人均 2300 元左右。\n4. **厦门**：海岛氛围好，但旺季住宿偏贵，需要把住宿控制在 400/晚以内。\n\n如果你想更省钱、风景更好，也可以考虑**周边 2 晚 3 天的山野或古镇**，总花费能压到 3500–4000 元，剩余预算留作下次。\n\n## 三、参考行程框架（以成都为例）\n\n- **Day 1（到达和城市慢逛）**：上午到达后入住、在附近吃午饭 → 下午去宽窄巷子、人民公园喝盖碗茶（免费，茶位 20–30 元/人）→ 晚上逛奎星楼街吃小吃。当天花费约 500 元。\n- **Day 2（重点项目日）**：早上 7:30 去大熊猫基地（门票 55 元/人，早去人少、熊猫活跃）→ 中午回来休息 → 下午去武侯祠和锦里（锦里免…",
+      "interrupts_left": 0
+    },
+    {
+      "case": "filesystem-permission",
+      "paused": true,
+      "action_names": [
+        "write_file"
+      ],
+      "interrupt_value": {
+        "action_requests": [
+          {
+            "name": "write_file",
+            "args": {
+              "file_path": "/secrets/token.txt",
+              "content": "token=abc123\n"
+            },
+            "description": "Tool execution requires approval\n\nTool: write_file\nArgs: {'file_path': '/secrets/token.txt', 'content': 'token=abc123\\n'}"
+          }
+        ],
+        "review_configs": [
+          {
+            "action_name": "write_file",
+            "allowed_decisions": [
+              "approve",
+              "edit",
+              "reject",
+              "respond"
+            ]
+          }
+        ]
+      },
+      "final_reply": "已写入 `/secrets/token.txt`，内容为 `token=abc123`。",
+      "files_after": [
+        "/secrets/token.txt"
+      ]
+    }
+  ]
+}

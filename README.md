@@ -1,11 +1,12 @@
 # DeepAgents in Action · 学习笔记
 
-跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch07** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转、子 Agent 委派与上下文隔离、异步子 Agent 生命周期、Skills 渐进式披露。
+跟 [datawhalechina/deepagents-in-action](https://github.com/datawhalechina/deepagents-in-action) 课程 **pre01–pre02 + ch01–ch09** 的完整实录：环境搭建、命令解析、踩坑排查、Trace 瓶颈分析、三层架构源码核对、虚拟文件系统实测、任务规划与清单流转、子 Agent 委派与上下文隔离、异步子 Agent 生命周期、Skills 渐进式披露、跨对话长期记忆、Human-in-the-Loop 人工审批。
 
 > English version: [README.en.md](README.en.md)
 > **想一次读完 ch01–ch02？看单篇合订版：[agent-learning/notes/ch01-ch02-notes.md](agent-learning/notes/ch01-ch02-notes.md)**
 > **ch03（虚拟文件系统 / 四种后端）单篇合订版：[agent-learning/notes/ch03-virtual-filesystem.md](agent-learning/notes/ch03-virtual-filesystem.md)**
 > **ch06–ch07（异步子 Agent + Skills）单篇合订版：[agent-learning/notes/ch06-ch07-async-subagents-skills.md](agent-learning/notes/ch06-ch07-async-subagents-skills.md)**
+> **ch08–ch09（长期记忆 + Human-in-the-Loop）单篇合订版：[agent-learning/notes/ch08-ch09-long-term-memory-hitl.md](agent-learning/notes/ch08-ch09-long-term-memory-hitl.md)**
 
 ## 环境
 
@@ -16,7 +17,8 @@
 | Node / npm | 22.22.1 / **11.x**（apt 自带 9.2.0 有 bug，见踩坑 #3） |
 | uv | 0.13.8 |
 | AgentSeek | 0.1.6（生成项目）/ agentseek-api 0.2.3（运行时） |
-| deepagents / langchain / langgraph | 0.7.8 / 1.4.3 / 1.2.14 |
+| deepagents / langchain / langgraph | 0.7.8 / 1.4.3 / 1.2.14（ch01–ch07） |
+| deepagents（ch08–ch09） | **0.7.15** / langchain 1.5.2 / langgraph 1.2.25 / langchain-core 1.9.2 |
 | langchain-core / langchain-openai / langsmith | 1.6.7 / 1.6.7 / 0.14.4 |
 | 模型 | OpenAI 兼容端点 + `deepseek-v4.1-flash` |
 | 搜索 | Tavily（免费额度） |
@@ -38,6 +40,7 @@
     │   ├── ch04-task-planning.md        ⭐ ch04 单篇合订版（write_todos + 清单流转 + 复盘）
     │   ├── ch05-subagents.md            ⭐ ch05 单篇合订版（子 Agent 委派 + 上下文隔离）
     │   ├── ch06-ch07-async-subagents-skills.md ⭐ ch06+ch07 单篇合订版（异步生命周期 + Skills）
+    │   ├── ch08-ch09-long-term-memory-hitl.md ⭐ ch08+ch09 单篇合订版（跨线程记忆 + 三种审批决策）
     │   ├── ch01-agent-harness.md        三层架构 + 源码级核对（图节点/中间件顺序）
     │   ├── ch02-quickstart.md           第一个 Agent + 三要素→JSON Schema 实测
     │   └── troubleshooting.md           4 个真实故障与修法
@@ -63,12 +66,19 @@
     │   │   ├── 02_run_pipeline.py       收集 → 分析 → 写作 三子 Agent 流水线
     │   │   ├── 03_verify_isolation.py   隔离/共享的六个硬事实（零 token）
     │   │   └── 0*.json                  每次运行的原始结果
-    │   └── ch06/
-    │       ├── langgraph.json           注册 supervisor / researcher / slow_analyst
-    │       ├── graphs/                  主 Agent + 25s 慢子 Agent + 120s 可取消子 Agent
-    │       ├── run_lifecycle_demo.py    9 轮对话 + 子线程 run 取证
-    │       ├── skills_demo/             SKILL.md + 两轮对话 + 6 次模型调用 spy
-    │       └── results/                 原始 JSON / 终端日志 / 技能产出简报
+    │   ├── ch06/
+    │   │   ├── langgraph.json           注册 supervisor / researcher / slow_analyst
+    │   │   ├── graphs/                  主 Agent + 25s 慢子 Agent + 120s 可取消子 Agent
+    │   │   ├── run_lifecycle_demo.py    9 轮对话 + 子线程 run 取证
+    │   │   ├── skills_demo/             SKILL.md + 两轮对话 + 6 次模型调用 spy
+    │   │   └── results/                 原始 JSON / 终端日志 / 技能产出简报
+    │   └── ch08/
+    │       ├── common.py                模型工厂 + 请求记录器 + 软断言
+    │       ├── 01_memory_two_threads.py ch08 主实验：写入 → Store 核对 → 新线程加载 → 隔离
+    │       ├── 03_hitl_three_decisions.py ch09 主实验：approve / edit / reject / 批量 / 错误 thread
+    │       ├── 04_hitl_advanced.py      ch09 进阶：when 谓词 / respond / FilesystemPermission
+    │       ├── sandbox/                 真删真写的目标目录（outbox.jsonl 是发邮件的落地证据）
+    │       └── results/                 三份原始 JSON（40/40 断言）+ 终端日志
     ├── notes-en/                   对应英文版
     ├── trace/
     │   └── trace-analysis.md            313s trace 的瓶颈分析（含数据）
@@ -136,6 +146,19 @@
 | `SKILL.md` 正文变成 **4 个工具调用**（read_file → text_stats → read_file → write_file），产物 4 个数字独立复算一致 | `skills_result.json` + `skills_report.md` |
 | ASGI 传输的证据：子任务创建日志的 host 是 `api`，不是 `127.0.0.1:2024` | `langgraph dev` 启动日志 |
 
+## ch08–ch09 的 8 个硬结论（实测，非转述）
+
+| 结论 | 证据 |
+|---|---|
+| 长期记忆的判据是「新 `thread_id` 的 system prompt 里有偏好原文」，不是模型说「我记得」 | 新 thread system **5566 字符**含 `<agent_memory>`，另一个 user **5521 字符**只有「暂无记录」 |
+| `memory=` 只加载、不创建；缺失文件被静默跳过 | 0.7.15 实测；必须先 `store.put(..., create_file_data(...))` |
+| 注入格式是独立的 `<agent_memory>` 段 + `<memory_guidelines>`，追加在你写的 system prompt 之后 | `01_memory_two_threads.json` 的 `system_full` |
+| 模型会改写偏好措辞（「用」→「使用」），逐字保存需要工具层约束 | 用户原话 vs Store 57 字符原文 |
+| StateBackend 文件不跨 thread：新 thread `read_file` 报 `File not found`，`ls` 只剩 `/memories/` | round4 transcript |
+| `interrupt.value` 字段是 `action_requests[].args` + `review_configs[]`（0.7.15，不是 `arguments`） | `03_hitl_three_decisions.json` |
+| `edit` 后框架注入「a human reviewer replaced this tool call」的 ToolMessage，模型知道参数被改过 | 03 edit transcript |
+| 用错 `thread_id` 恢复：**不报错、不执行、静默无操作**；决策数量不匹配则直接 `ValueError` | `wrong_thread_resume` + 首次运行报错原文 |
+
 ## 关键成果
 
 - 跑通 **3 次**完整深度研究，产出 3 份报告（1.1–1.3 万字，均带编号引用）
@@ -145,6 +168,7 @@
 - ch04 跑通 **2 次**多步研究（77.3s / 101.1s），逐步记录清单时间线；把 `write_todos` 的 5 条说明书指令与 4 种实际现象一一对上
 - ch05 跑通「收集 → 分析 → 写作」三子 Agent 流水线（**231.8s / 23 次工具调用**），用两组账证明上下文隔离：主上下文 **3,267 字符** vs 三个产物文件 **23,360 字符**；零 token 探针钉死 6 条继承规则
 - ch06 跑通 **9 轮**异步生命周期：start 2.31s 返回 / update 打断续跑 / 并行 2 任务 / cancel 取证；ch07 的 Skills 演示 **7 条断言全 PASS**
+- ch08–ch09 跑通 **40/40 断言**：跨两轮对话的长期记忆（Store 57 字符 + 新 thread 5566 字符 system）、三种审批决策（approve 删真实文件 / edit 改收件人 / reject 保留文件）、批量中断、错误 thread 静默失败、`when` 谓词、`respond` 三轮问答、`FilesystemPermission` 中断
 
 ## 一句话速查：5 个坑
 
