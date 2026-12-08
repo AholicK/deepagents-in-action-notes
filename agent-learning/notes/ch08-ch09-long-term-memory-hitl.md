@@ -20,7 +20,7 @@
 | 项 | 版本 / 值 |
 |---|---|
 | deepagents | 0.7.15（教程 ch09 的核对版本） |
-| langchain / langgraph | 1.5.2 / 1.2.25（教程写 1.4.3 / 1.2.13，API 向后兼容） |
+| langchain / langgraph | 1.5.2 / 1.2.25（教程核对版本 1.4.3 / 1.2.13，本机实测可跑） |
 | langchain-core / langchain-openai | 1.9.2 / 1.8.8 |
 | 模型 | `deepseek-v4.1-flash`，OpenAI 兼容端点 |
 | 存储 | `InMemoryStore`（跨 thread 有效，进程退出即丢）+ `InMemorySaver` |
@@ -172,7 +172,7 @@ Store 里落盘：
 
 ### 2.7 一个容易忽略的边界
 
-`memory=` 只负责「启动时加载」，**不负责创建文件**。如果 Store 里没有 `/preferences.md`，0.7.15 会跳过它，不报错、也不注入空段——模型会以为「没有记忆这回事」。所以初始化必须由应用代码做：
+`memory=` 只负责「启动时加载」，**不负责创建文件**。课程说明缺失的记忆文件会被跳过（不报错，也不会把该路径当作已加载记忆注入），我按这个前提在应用代码里预置文件，没有依赖「它会自动创建」：
 
 ```python
 store.put(namespace, "/preferences.md", create_file_data("# 用户偏好\n暂无记录。\n"))
